@@ -27,7 +27,7 @@ Seletor de veículos → **Cherrier Vivace** → uma destas configurações:
 **Peso no carro:** Ctrl+W → Peças → *Carga: pessoas no carro*: 1, 2 ou 5 pessoas, ou 5 pessoas com
 bagagem. Em *Ajustes* dá para mudar o peso por pessoa (40 a 130 kg, padrão 75) e a bagagem.
 
-**Quadro:** acende com a ignição e fica mais fraco com os faróis ligados. As luzes (farol, seta,
+**Quadro:** fundo branco com luz azulada e informações em vermelho. Acende com a ignição; com os faróis ligados fica mais fraco e mais azul. As luzes (farol, seta,
 injeção, freio de mão, óleo, bateria, ESP, combustível), a marcha, a autonomia, o consumo médio,
 a velocidade, o hodômetro, a hora e a data são dados reais do jogo. O consumo só aparece
 depois de uns 500 m rodados.

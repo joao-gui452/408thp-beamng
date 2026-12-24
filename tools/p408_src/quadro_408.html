@@ -1,38 +1,41 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head><body><canvas id="c" width="1024" height="1024"></canvas><script>
 // Quadro do 408: mostradores, luzes-espia, computador de bordo e visor central. Tudo desenhado aqui, sem imagens.
-var C=document.getElementById('c'),g=C.getContext('2d'),B=document.createElement('canvas');B.width=B.height=1024;
+var C=document.getElementById('c'),g=C.getContext('2d');
 var RAD=Math.PI/180,F='Arial,sans-serif';
 function txt(c,s,x,y,px,cor,al,peso){c.font=(peso||'bold')+' '+px+'px '+F;c.fillStyle=cor;c.textAlign=al||'center';c.textBaseline='middle';c.fillText(s,x,y)}
 function P(x,y,a,q){return[x+q*Math.sin(a*RAD),y-q*Math.cos(a*RAD)]}
-function mostrador(c,x,y,R,o){
+// Fundo dos mostradores: branco com luz azulada. DIA = so ignicao; NOITE = farois ligados (o azul aparece mais)
+var DIA={face:'#f6f8ff',disco:'#dbe1f0',aro:'#ffffff',tinta:'#0c0e15',luz:'150,175,255',f:.28,brilho:1},NOITE={face:'#e2e8ff',disco:'#bcc8ff',aro:'#f4f6ff',tinta:'#070913',luz:'92,116,255',f:.62,brilho:.85};
+function luzAzul(c,x,y,R,p){ // claro no meio, azul crescendo para a borda e em volta do eixo
+  var h=c.createRadialGradient(x,y,R*.45,x,y,R);h.addColorStop(0,'rgba('+p.luz+',0)');h.addColorStop(1,'rgba('+p.luz+','+p.f*.75+')');c.fillStyle=h;c.fillRect(x-R,y-R,2*R,2*R);
+  h=c.createRadialGradient(x,y,R*.05,x,y,R*.42);h.addColorStop(0,'rgba('+p.luz+','+p.f*.8+')');h.addColorStop(1,'rgba('+p.luz+',0)');c.fillStyle=h;c.fillRect(x-R,y-R,2*R,2*R)}
+function mostrador(c,x,y,R,o,p0){
   c.save();c.beginPath();c.arc(x,y,R,0,7);c.clip();
-  c.fillStyle='#f3ece6';c.fillRect(x-R,y-R,2*R,2*R);
-  var i,n=o.n,a,p,q,h=c.createRadialGradient(x,y,R*.1,x,y,R*.79);h.addColorStop(0,o.c0);h.addColorStop(1,o.c1);
-  c.fillStyle=h;c.beginPath();c.arc(x,y,R*.79,0,7);c.fill();
-  c.strokeStyle='#17110f';for(i=0;i<=n;i++){a=o.a0+(o.a1-o.a0)*i/n;var M=i%o.m===0;p=P(x,y,a,R*(M?.79:.87));q=P(x,y,a,R);c.lineWidth=M?R*.026:R*.012;c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke()}
-  if(o.red){c.strokeStyle='#e01c08';c.lineWidth=R*.075;c.beginPath();c.arc(x,y,R*.83,(o.red-90)*RAD,(o.a1-90)*RAD);c.stroke()}
-  c.fillStyle='#0a0504';c.beginPath();c.ellipse(x,y+R*1.02,R*.86,R*.55,0,0,7);c.fill();
-  for(i=0;i<o.lab.length;i++){if(!o.lab[i])continue;a=o.a0+(o.a1-o.a0)*i/(o.lab.length-1);p=P(x,y,a,R*o.rl);txt(c,o.lab[i],p[0],p[1],R*o.fs,'#fffaf4')}
-  c.strokeStyle='rgba(255,246,238,.85)';c.lineWidth=R*.012;c.beginPath();c.arc(x,y,R*.36,130*RAD+Math.PI/12,(410-15)*RAD);c.stroke();
-  txt(c,o.un,x,y-R*.23,R*.075,'#fff4ea','center','normal');
-  h=c.createRadialGradient(x,y,0,x,y,R*.34);h.addColorStop(0,'rgba(255,28,4,.95)');h.addColorStop(1,'rgba(255,30,5,0)');c.fillStyle=h;c.fillRect(x-R,y-R,2*R,2*R);
-  h=c.createRadialGradient(x,y,R*.72,x,y,R);h.addColorStop(0,'rgba(255,30,5,0)');h.addColorStop(.75,'rgba(255,45,12,.16)');h.addColorStop(1,'rgba(255,35,8,.95)');c.fillStyle=h;c.beginPath();c.arc(x,y,R,0,7);c.fill();
+  c.fillStyle=p0.face;c.fillRect(x-R,y-R,2*R,2*R);
+  var i,n=o.n,a,p,q;
+  c.fillStyle=p0.disco;c.beginPath();c.arc(x,y,R*.44,0,7);c.fill();c.strokeStyle=p0.aro;c.lineWidth=R*.022;c.stroke();
+  luzAzul(c,x,y,R,p0);
+  if(o.red){c.strokeStyle='#e01c08';c.lineWidth=R*.075;c.beginPath();c.arc(x,y,R*.93,(o.red-90)*RAD,(o.a1-90)*RAD);c.stroke()}
+  c.strokeStyle=p0.tinta;for(i=0;i<=n;i++){a=o.a0+(o.a1-o.a0)*i/n;var M=i%o.m===0;p=P(x,y,a,R*(M?.83:.89));q=P(x,y,a,R*.97);c.lineWidth=M?R*.024:R*.011;c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke()}
+  c.fillStyle='#060507';c.beginPath();c.ellipse(x,y+R*1.02,R*.86,R*.55,0,0,7);c.fill();
+  for(i=0;i<o.lab.length;i++){if(!o.lab[i])continue;a=o.a0+(o.a1-o.a0)*i/(o.lab.length-1);p=P(x,y,a,R*o.rl);txt(c,o.lab[i],p[0],p[1],R*o.fs,p0.tinta)}
+  txt(c,o.un,x,y-R*.25,R*.085,p0.tinta,'center','normal');
   c.restore()}
-function pequeno(c,x,y,R,a0,a1,l,zona){
-  c.save();c.beginPath();c.arc(x,y,R,0,7);c.clip();c.fillStyle='#f3ece6';c.fillRect(x-R,y-R,2*R,2*R);var i,p,q,a;
+function pequeno(c,x,y,R,a0,a1,l,zona,p0){
+  c.save();c.beginPath();c.arc(x,y,R,0,7);c.clip();c.fillStyle=p0.face;c.fillRect(x-R,y-R,2*R,2*R);luzAzul(c,x,y,R,p0);var i,p,q,a;
   c.strokeStyle='#e01c08';c.lineWidth=R*.12;c.beginPath();c.arc(x,y,R*.86,(zona[0]-90)*RAD,(zona[1]-90)*RAD);c.stroke();
-  c.strokeStyle='#17110f';for(i=0;i<=8;i++){a=a0+(a1-a0)*i/8;p=P(x,y,a,R*(i%4?.80:.70));q=P(x,y,a,R*.95);c.lineWidth=R*(i%4?.03:.055);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke()}
-  for(i=0;i<3;i++){p=P(x,y,a0+(a1-a0)*i/2,R*.50);txt(c,l[i],p[0],p[1],R*.22,'#17110f')}
-  c.fillStyle='#120806';c.beginPath();c.ellipse(x,y+R*1.05,R*.95,R*.58,0,0,7);c.fill();
-  var h=c.createRadialGradient(x,y,R*.55,x,y,R);h.addColorStop(0,'rgba(255,30,5,0)');h.addColorStop(1,'rgba(255,40,10,.75)');c.fillStyle=h;c.fillRect(x-R,y-R,2*R,2*R);
-  h=c.createRadialGradient(x,y,0,x,y,R*.45);h.addColorStop(0,'rgba(255,40,10,.7)');h.addColorStop(1,'rgba(255,30,5,0)');c.fillStyle=h;c.fillRect(x-R,y-R,2*R,2*R);c.restore()}
+  c.strokeStyle=p0.tinta;for(i=0;i<=8;i++){a=a0+(a1-a0)*i/8;p=P(x,y,a,R*(i%4?.80:.70));q=P(x,y,a,R*.95);c.lineWidth=R*(i%4?.03:.055);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke()}
+  for(i=0;i<3;i++){p=P(x,y,a0+(a1-a0)*i/2,R*.50);txt(c,l[i],p[0],p[1],R*.24,p0.tinta)}
+  c.fillStyle='#060507';c.beginPath();c.ellipse(x,y+R*1.05,R*.95,R*.58,0,0,7);c.fill();c.restore()}
 function L(h){return '#'+[1,3,5].map(function(i){return('0'+Math.round(255*Math.pow(parseInt(h.substr(i,2),16)/255,2.2)).toString(16)).slice(-2)}).join('')}
 var T={x:240,y:240,R:240},S={x:752,y:240,R:240},vel=[];for(var k=0;k<25;k++)vel.push(k%2?String(k*10):'');
-(function(){var c=B.getContext('2d');c.fillStyle='#000';c.fillRect(0,0,1024,1024);
-  mostrador(c,T.x,T.y,T.R,{a0:-125,a1:115,n:35,m:5,lab:['0','1','2','3','4','5','6','7'],rl:.63,fs:.155,un:'rpm x1000',c0:'#4a4441',c1:'#35302e',red:98});
-  mostrador(c,S.x,S.y,S.R,{a0:-125,a1:125,n:48,m:2,lab:vel,rl:.65,fs:.098,un:'km/h',c0:'#6b543c',c1:'#4a3a2b'});
-  pequeno(c,120,620,116,-60,60,['50','90','130'],[41,62]);pequeno(c,370,620,116,-60,60,['0','½','1'],[-62,-44]);
-  var im=c.getImageData(0,0,1024,1024),q=im.data,lut=[];for(var i=0;i<256;i++)lut.push(255*Math.pow(i/255,2.2));for(i=0;i<q.length;i+=4){q[i]=lut[q[i]];q[i+1]=lut[q[i+1]];q[i+2]=lut[q[i+2]]}c.putImageData(im,0,0)})();
+
+function fundo(p0){var b=document.createElement('canvas');b.width=b.height=1024;var c=b.getContext('2d');c.fillStyle='#000';c.fillRect(0,0,1024,1024);
+  mostrador(c,T.x,T.y,T.R,{a0:-125,a1:115,n:35,m:5,lab:['0','1','2','3','4','5','6','7'],rl:.68,fs:.165,un:'rpm x1000',red:98},p0);
+  mostrador(c,S.x,S.y,S.R,{a0:-125,a1:125,n:48,m:2,lab:vel,rl:.68,fs:.112,un:'km/h'},p0);
+  pequeno(c,120,620,116,-60,60,['50','90','130'],[41,62],p0);pequeno(c,370,620,116,-60,60,['0','½','1'],[-62,-44],p0);
+  var im=c.getImageData(0,0,1024,1024),q=im.data,lut=[];for(var i=0;i<256;i++)lut.push(255*p0.brilho*Math.pow(i/255,2.2));for(i=0;i<q.length;i+=4){q[i]=lut[q[i]];q[i+1]=lut[q[i+1]];q[i+2]=lut[q[i+2]]}c.putImageData(im,0,0);return b}
+var FD=fundo(DIA),FN=fundo(NOITE);
 // luzes-espia
 function icone(n,x,y,s,cor){g.save();g.translate(x,y);g.scale(s,s);g.strokeStyle=g.fillStyle=cor;g.lineWidth=.13;g.lineJoin='round';g.shadowColor=cor;g.shadowBlur=14;g.beginPath();
   if(n==='motor'){[[-.75,.1],[-.75,-.25],[-.45,-.25],[-.3,-.45],[.35,-.45],[.45,-.2],[.75,-.2],[.75,.45],[.4,.45],[.25,.6],[-.3,.6],[-.45,.35],[-.55,.35]].forEach(function(p,i){i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});g.closePath();g.stroke()}
@@ -49,7 +52,7 @@ function km(m){return Math.floor((m||0)/1000)}
 function br(v,d){return v.toFixed(d).replace('.',',')}
 function desenhar(d){
   var s=d.electrics,m=(d.customModules&&d.customModules.environmentData)||{},R=240,lig=function(v){return v===true||v>.05},giro=(s.rpmTacho||0);
-  g.drawImage(B,0,0);
+  g.drawImage(lig(s.lights)||lig(s.lowhighbeam)?FN:FD,0,0);
   var tx=function(u){return T.x+u*R},ty=function(v){return T.y+v*R};
   if(lig(s.checkengine))icone('motor',tx(-.36),ty(.60),25,AMB);
   if(lig(s.lights))icone('farol',tx(-.10),ty(.585),23,VRD);

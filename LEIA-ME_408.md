@@ -190,6 +190,15 @@ nenhuma encosta, nem com o carro vazio.
 
 ---
 
+## Quadro de instrumentos branco (24/12/2026)
+
+- Fundo dos quatro mostradores branco, com números e marcas escuros, como no carro real.
+- Com a ignição ligada a luz é branca, levemente azulada; com os faróis ligados o azul aparece mais.
+- Computador de bordo, hodômetro, luzes-espia, ponteiros e visor central continuam em vermelho.
+- As cores ficam em `DIA` e `NOITE`, no começo de `tools/p408_src/quadro_408.html`.
+
+---
+
 ## Próximos passos (sugestão de roteiro)
 
 1. **Testar e ajustar números**: dirija, compare o 0–100 com a ficha técnica (o real fica
