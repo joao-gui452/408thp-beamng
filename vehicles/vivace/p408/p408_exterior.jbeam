@@ -430,6 +430,10 @@
       [
         "vehicleController",
         {}
+      ],
+      [
+        "p408Aberturas",
+        {}
       ]
     ],
     "sounds": {
@@ -7770,6 +7774,14 @@
         "group": ""
       }
     ],
+    "actionsEnabled": [
+      [
+        "id"
+      ],
+      [
+        "p408_tudo"
+      ]
+    ],
     "glowMap": {
       "p408_lowbeam": {
         "simpleFunction": {
@@ -8098,9 +8110,9 @@
         "h3",
         "box",
         {
-          "x": 0.08,
-          "y": 0.08,
-          "z": 0.08
+          "x": 0.3,
+          "y": 0.1,
+          "z": 0.09
         },
         {
           "x": 0,
@@ -8118,9 +8130,9 @@
           "z": 0
         },
         {
-          "x": -0.04,
-          "y": -0.03,
-          "z": -0.05
+          "x": 0,
+          "y": 0,
+          "z": 0
         },
         {
           "color": [
@@ -8128,7 +8140,12 @@
             0.5,
             0,
             1
-          ]
+          ],
+          "baseTranslationGlobal": {
+            "x": 0.15,
+            "y": -2.058,
+            "z": 0.804
+          }
         }
       ],
       [
@@ -8138,9 +8155,9 @@
         "f6ll",
         "box",
         {
-          "x": 0.08,
-          "y": 0.08,
-          "z": 0.08
+          "x": 0.09,
+          "y": 0.09,
+          "z": 0.09
         },
         {
           "x": 45,
@@ -8158,9 +8175,9 @@
           "z": 0
         },
         {
-          "x": 0.1,
-          "y": 0.15,
-          "z": -0.18
+          "x": 0,
+          "y": 0,
+          "z": 0
         },
         {
           "color": [
@@ -8168,7 +8185,12 @@
             0.5,
             0,
             1
-          ]
+          ],
+          "baseTranslationGlobal": {
+            "x": 0.703,
+            "y": -0.62,
+            "z": 0.548
+          }
         }
       ]
     ],
@@ -8177,10 +8199,7 @@
         "id"
       ],
       [
-        "hoodCatch"
-      ],
-      [
-        "hoodRelease"
+        "p408_capo"
       ]
     ],
     "triggerEventLinks2": [
@@ -8192,12 +8211,12 @@
       [
         "hood",
         "action0",
-        "hoodCatch"
+        "p408_capo"
       ],
       [
         "hood_int",
         "action0",
-        "hoodRelease"
+        "p408_capo"
       ]
     ],
     "nodes": [
@@ -9381,8 +9400,8 @@
       "breakSoundEvent": "",
       "openForceMagnitude": 0,
       "openForceDuration": 0,
-      "closeForceMagnitude": 350,
-      "closeForceDuration": 3.0
+      "closeForceMagnitude": 900,
+      "closeForceDuration": 2.5
     },
     "triggers2": [
       [
@@ -9404,9 +9423,9 @@
         "t4",
         "box",
         {
-          "x": 0.08,
-          "y": 0.08,
-          "z": 0.08
+          "x": 0.2,
+          "y": 0.1,
+          "z": 0.18
         },
         {
           "x": 0,
@@ -9424,9 +9443,9 @@
           "z": 0
         },
         {
-          "x": -0.04,
-          "y": -0.04,
-          "z": -0.02
+          "x": 0,
+          "y": 0,
+          "z": 0
         },
         {
           "color": [
@@ -9434,7 +9453,12 @@
             0.5,
             0,
             1
-          ]
+          ],
+          "baseTranslationGlobal": {
+            "x": 0.098,
+            "y": 2.328,
+            "z": 0.804
+          }
         }
       ]
     ],
@@ -9443,7 +9467,7 @@
         "id"
       ],
       [
-        "tailgate"
+        "p408_porta_malas"
       ]
     ],
     "triggerEventLinks2": [
@@ -9455,7 +9479,7 @@
       [
         "tailgate",
         "action0",
-        "tailgate"
+        "p408_porta_malas"
       ]
     ],
     "nodes": [
@@ -9485,18 +9509,18 @@
       },
       [
         "t1r",
-        -0.599,
-        1.36,
-        1.348,
+        -0.6,
+        1.72,
+        1.13,
         {
           "nodeWeight": 1.5
         }
       ],
       [
         "t1",
-        0.0,
-        1.37,
-        1.392,
+        0,
+        1.72,
+        1.15,
         {
           "group": [
             "tailgatefix",
@@ -9506,105 +9530,105 @@
       ],
       [
         "t1l",
-        0.599,
-        1.36,
-        1.348,
+        0.6,
+        1.72,
+        1.13,
         {
           "nodeWeight": 1.5
         }
       ],
       [
         "t2rr",
-        -0.699,
-        1.485,
-        1.146
+        -0.64,
+        1.9,
+        1.09
       ],
       [
         "t2r",
-        -0.587,
-        1.558,
-        1.319
+        -0.33,
+        1.94,
+        1.14
       ],
       [
         "t2",
-        0.0,
-        1.665,
-        1.332
+        0,
+        1.95,
+        1.145
       ],
       [
         "t2l",
-        0.587,
-        1.558,
-        1.319
+        0.33,
+        1.94,
+        1.14
       ],
       [
         "t2ll",
-        0.699,
-        1.485,
-        1.146
+        0.64,
+        1.9,
+        1.09
       ],
       {
         "nodeWeight": 1.3
       },
       [
         "t3rr",
-        -0.614,
-        1.83,
-        1.014
+        -0.63,
+        2.12,
+        1.08
       ],
       [
         "t3r",
         -0.25,
-        1.912,
-        1.003
+        2.19,
+        1.1
       ],
       [
         "t3l",
         0.25,
-        1.912,
-        1.003
+        2.19,
+        1.1
       ],
       [
         "t3ll",
-        0.614,
-        1.83,
-        1.014
+        0.63,
+        2.12,
+        1.08
       ],
       [
         "t4rr",
         -0.607,
-        1.989,
-        0.888
+        2.169,
+        0.928
       ],
       [
         "t4r",
         -0.28,
-        2.03,
-        0.914
+        2.21,
+        0.954
       ],
       [
         "t4",
-        0.0,
-        2.04,
-        0.917
+        0,
+        2.22,
+        0.957
       ],
       [
         "t4l",
         0.28,
-        2.03,
-        0.914
+        2.21,
+        0.954
       ],
       [
         "t4ll",
         0.607,
-        1.989,
-        0.888
+        2.169,
+        0.928
       ],
       [
         "t5rr",
         -0.563,
-        1.97,
-        0.71,
+        2.15,
+        0.75,
         {
           "selfCollision": false
         }
@@ -9612,26 +9636,26 @@
       [
         "t5r",
         -0.277,
-        2.032,
-        0.695
+        2.212,
+        0.735
       ],
       [
         "t5",
-        0.0,
-        2.042,
-        0.695
+        0,
+        2.222,
+        0.735
       ],
       [
         "t5l",
         0.277,
-        2.032,
-        0.695
+        2.212,
+        0.735
       ],
       [
         "t5ll",
         0.563,
-        1.97,
-        0.71,
+        2.15,
+        0.75,
         {
           "selfCollision": false
         }
@@ -9650,9 +9674,9 @@
       },
       [
         "t6",
-        0.0,
-        1.635,
-        0.818
+        0,
+        1.92,
+        0.8
       ],
       {
         "group": ""
@@ -10292,7 +10316,7 @@
       ],
       [
         "t1r",
-        "rf3r",
+        "q3r",
         {
           "deformGroup": "tailgateglass_break",
           "deformationTriggerRatio": 0.1
@@ -10300,7 +10324,7 @@
       ],
       [
         "t1r",
-        "rf4"
+        "q2r"
       ],
       [
         "t1r",
@@ -10323,7 +10347,7 @@
       ],
       [
         "t1l",
-        "rf3l",
+        "q3l",
         {
           "deformGroup": "tailgateglass_break",
           "deformationTriggerRatio": 0.1
@@ -10331,7 +10355,7 @@
       ],
       [
         "t1l",
-        "rf4"
+        "q2l"
       ],
       [
         "t1l",
@@ -10348,8 +10372,8 @@
         "breakGroupType": 1
       },
       {
-        "beamSpring": 300,
-        "beamDamp": 200
+        "beamSpring": 230,
+        "beamDamp": 120
       },
       {
         "beamDeform": 4000,
@@ -10427,30 +10451,6 @@
         "breakGroup": "tailgate_supportBeams"
       },
       [
-        "t1r",
-        "rf3r"
-      ],
-      [
-        "t1l",
-        "rf3l"
-      ],
-      [
-        "t2rr",
-        "p9r"
-      ],
-      [
-        "t2ll",
-        "p9l"
-      ],
-      [
-        "t3rr",
-        "q2r"
-      ],
-      [
-        "t3ll",
-        "q2l"
-      ],
-      [
         "t5ll",
         "r2ll"
       ],
@@ -10470,49 +10470,9 @@
         "t5ll",
         "r3ll"
       ],
-      [
-        "t2r",
-        "q2r"
-      ],
-      [
-        "t1r",
-        "q2r"
-      ],
-      [
-        "t1l",
-        "q2l"
-      ],
-      [
-        "t2l",
-        "q2l"
-      ],
-      [
-        "t1r",
-        "rf4"
-      ],
-      [
-        "t2r",
-        "rf4"
-      ],
-      [
-        "t1l",
-        "rf4"
-      ],
-      [
-        "t2l",
-        "rf4"
-      ],
       {
         "beamPrecompression": 0.8
       },
-      [
-        "t2l",
-        "rf3l"
-      ],
-      [
-        "t2r",
-        "rf3r"
-      ],
       {
         "breakGroup": ""
       },
@@ -10524,6 +10484,58 @@
       },
       {
         "deformLimitExpansion": 1.2
+      },
+      {
+        "beamType": "|SUPPORT",
+        "beamLongBound": 3
+      },
+      {
+        "beamSpring": 60000,
+        "beamDamp": 900
+      },
+      {
+        "beamDeform": 9000,
+        "beamStrength": 60000
+      },
+      {
+        "beamPrecompression": 0.758
+      },
+      [
+        "t3r",
+        "rf3r",
+        {
+          "breakGroup": "tailgatehinge_R"
+        }
+      ],
+      [
+        "t3l",
+        "rf3l",
+        {
+          "breakGroup": "tailgatehinge_L"
+        }
+      ],
+      {
+        "beamPrecompression": 0.725
+      },
+      [
+        "t3r",
+        "rf4r",
+        {
+          "breakGroup": "tailgatehinge_R"
+        }
+      ],
+      [
+        "t3l",
+        "rf4l",
+        {
+          "breakGroup": "tailgatehinge_L"
+        }
+      ],
+      {
+        "beamPrecompression": 1,
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
       }
     ],
     "triangles": [
@@ -14212,8 +14224,8 @@
         "box",
         {
           "x": 0.25,
-          "y": 0.02,
-          "z": 0.1
+          "y": 0.05,
+          "z": 0.09
         },
         {
           "x": -3,
@@ -14231,9 +14243,9 @@
           "z": 0
         },
         {
-          "x": 0.05,
-          "y": 0.092,
-          "z": 0.0022
+          "x": 0,
+          "y": 0,
+          "z": 0
         },
         {
           "color": [
@@ -14241,7 +14253,12 @@
             0.5,
             0,
             1
-          ]
+          ],
+          "baseTranslationGlobal": {
+            "x": 0.92,
+            "y": 0.067,
+            "z": 0.931
+          }
         }
       ]
     ],
@@ -14250,7 +14267,7 @@
         "id"
       ],
       [
-        "door_FL"
+        "p408_porta_DE"
       ]
     ],
     "triggerEventLinks2": [
@@ -14262,7 +14279,7 @@
       [
         "door_FL",
         "action0",
-        "door_FL"
+        "p408_porta_DE"
       ]
     ],
     "nodes": [
@@ -15502,8 +15519,8 @@
         "box",
         {
           "x": 0.25,
-          "y": 0.02,
-          "z": 0.08
+          "y": 0.05,
+          "z": 0.09
         },
         {
           "x": -12,
@@ -15521,9 +15538,9 @@
           "z": 0
         },
         {
-          "x": 0.18,
-          "y": 0.088,
-          "z": -0.01
+          "x": 0,
+          "y": 0,
+          "z": 0
         },
         {
           "color": [
@@ -15531,7 +15548,12 @@
             0.5,
             0,
             1
-          ]
+          ],
+          "baseTranslationGlobal": {
+            "x": 0.832,
+            "y": 0.878,
+            "z": 0.976
+          }
         }
       ],
       [
@@ -15541,9 +15563,9 @@
         "d17l",
         "box",
         {
-          "x": 0.1,
-          "y": 0.03,
-          "z": 0.04
+          "x": 0.13,
+          "y": 0.05,
+          "z": 0.07
         },
         {
           "x": 40,
@@ -15561,9 +15583,9 @@
           "z": 0
         },
         {
-          "x": 0.16,
-          "y": 0.06,
-          "z": -0.135
+          "x": 0,
+          "y": 0,
+          "z": 0
         },
         {
           "color": [
@@ -15571,7 +15593,12 @@
             0.5,
             0,
             1
-          ]
+          ],
+          "baseTranslationGlobal": {
+            "x": 0.769,
+            "y": 0.261,
+            "z": 0.904
+          }
         }
       ]
     ],
@@ -15580,7 +15607,7 @@
         "id"
       ],
       [
-        "door_RL"
+        "p408_porta_TE"
       ]
     ],
     "triggerEventLinks2": [
@@ -15592,12 +15619,12 @@
       [
         "door_RL",
         "action0",
-        "door_RL"
+        "p408_porta_TE"
       ],
       [
         "door_RL_int",
         "action0",
-        "door_RL"
+        "p408_porta_TE"
       ]
     ],
     "nodes": [
@@ -16603,9 +16630,9 @@
             "$nodeX": "hl1l",
             "$nodeY": "hl2l",
             "$deformGroup": "headlightglass_L_break",
-            "$posX": 0.571,
-            "$posY": -2.112,
-            "$posZ": 0.718,
+            "$posX": 0.722,
+            "$posY": -1.948,
+            "$posZ": 0.76,
             "$rotX": -0.57,
             "$rotY": 0,
             "$rotZ": 180,
@@ -16630,9 +16657,9 @@
             "$nodeX": "hl1l",
             "$nodeY": "hl2l",
             "$deformGroup": "headlightglass_L_break",
-            "$posX": 0.713,
-            "$posY": -1.967,
-            "$posZ": 0.754,
+            "$posX": 0.589,
+            "$posY": -2.095,
+            "$posZ": 0.733,
             "$rotX": 0,
             "$rotY": 0,
             "$rotZ": 180,
@@ -16657,8 +16684,8 @@
             "$nodeY": "hl2l",
             "$deformGroup": "headlightglass_L_break",
             "$posX": 0.792,
-            "$posY": -1.809,
-            "$posZ": 0.829,
+            "$posY": -1.77,
+            "$posZ": 0.816,
             "$rotX": 163.054,
             "$rotY": -163.894,
             "$rotZ": 11.678,
@@ -16683,8 +16710,8 @@
             "$nodeY": "hl2l",
             "$deformGroup": "headlightglass_L_break",
             "$posX": 0.792,
-            "$posY": -1.809,
-            "$posZ": 0.829,
+            "$posY": -1.77,
+            "$posZ": 0.816,
             "$rotX": 163.054,
             "$rotY": -163.894,
             "$rotZ": 11.678
@@ -19367,8 +19394,8 @@
         "box",
         {
           "x": 0.25,
-          "y": 0.02,
-          "z": 0.1
+          "y": 0.05,
+          "z": 0.09
         },
         {
           "x": 0,
@@ -19386,9 +19413,9 @@
           "z": 0
         },
         {
-          "x": 0.06,
-          "y": 0.092,
-          "z": -0.0172
+          "x": 0,
+          "y": 0,
+          "z": 0
         },
         {
           "color": [
@@ -19396,7 +19423,12 @@
             0.5,
             0,
             1
-          ]
+          ],
+          "baseTranslationGlobal": {
+            "x": -0.871,
+            "y": 0.068,
+            "z": 0.919
+          }
         }
       ]
     ],
@@ -19405,7 +19437,7 @@
         "id"
       ],
       [
-        "door_FR"
+        "p408_porta_DD"
       ]
     ],
     "triggerEventLinks2": [
@@ -19417,7 +19449,7 @@
       [
         "door_FR",
         "action0",
-        "door_FR"
+        "p408_porta_DD"
       ]
     ],
     "nodes": [
@@ -20657,8 +20689,8 @@
         "box",
         {
           "x": 0.25,
-          "y": 0.02,
-          "z": 0.08
+          "y": 0.05,
+          "z": 0.09
         },
         {
           "x": 12,
@@ -20676,9 +20708,9 @@
           "z": 0
         },
         {
-          "x": 0.18,
-          "y": 0.082,
-          "z": -0.009
+          "x": 0,
+          "y": 0,
+          "z": 0
         },
         {
           "color": [
@@ -20686,7 +20718,12 @@
             0.5,
             0,
             1
-          ]
+          ],
+          "baseTranslationGlobal": {
+            "x": -0.874,
+            "y": 0.876,
+            "z": 1.002
+          }
         }
       ],
       [
@@ -20696,9 +20733,9 @@
         "d17r",
         "box",
         {
-          "x": 0.1,
-          "y": 0.03,
-          "z": 0.04
+          "x": 0.13,
+          "y": 0.05,
+          "z": 0.07
         },
         {
           "x": -40,
@@ -20716,9 +20753,9 @@
           "z": 0
         },
         {
-          "x": 0.16,
-          "y": 0.08,
-          "z": 0.113
+          "x": 0,
+          "y": 0,
+          "z": 0
         },
         {
           "color": [
@@ -20726,7 +20763,12 @@
             0.5,
             0,
             1
-          ]
+          ],
+          "baseTranslationGlobal": {
+            "x": -0.813,
+            "y": 0.261,
+            "z": 0.881
+          }
         }
       ]
     ],
@@ -20735,7 +20777,7 @@
         "id"
       ],
       [
-        "door_RR"
+        "p408_porta_TD"
       ]
     ],
     "triggerEventLinks2": [
@@ -20747,12 +20789,12 @@
       [
         "door_RR",
         "action0",
-        "door_RR"
+        "p408_porta_TD"
       ],
       [
         "door_RR_int",
         "action0",
-        "door_RR"
+        "p408_porta_TD"
       ]
     ],
     "nodes": [
@@ -21854,9 +21896,9 @@
             "$nodeX": "hl1r",
             "$nodeY": "hl2r",
             "$deformGroup": "headlightglass_R_break",
-            "$posX": -0.571,
-            "$posY": -2.112,
-            "$posZ": 0.718,
+            "$posX": -0.722,
+            "$posY": -1.948,
+            "$posZ": 0.76,
             "$rotX": -0.57,
             "$rotY": 0,
             "$rotZ": 180,
@@ -21881,9 +21923,9 @@
             "$nodeX": "hl1r",
             "$nodeY": "hl2r",
             "$deformGroup": "headlightglass_R_break",
-            "$posX": -0.713,
-            "$posY": -1.967,
-            "$posZ": 0.754,
+            "$posX": -0.589,
+            "$posY": -2.095,
+            "$posZ": 0.733,
             "$rotX": 0,
             "$rotY": 0,
             "$rotZ": 180,
@@ -21908,8 +21950,8 @@
             "$nodeY": "hl2r",
             "$deformGroup": "headlightglass_R_break",
             "$posX": -0.792,
-            "$posY": -1.809,
-            "$posZ": 0.829,
+            "$posY": -1.77,
+            "$posZ": 0.816,
             "$rotX": 163.054,
             "$rotY": 163.894,
             "$rotZ": -11.678,
@@ -21934,8 +21976,8 @@
             "$nodeY": "hl2r",
             "$deformGroup": "headlightglass_R_break",
             "$posX": -0.792,
-            "$posY": -1.809,
-            "$posZ": 0.829,
+            "$posY": -1.77,
+            "$posZ": 0.816,
             "$rotX": 163.054,
             "$rotY": 163.894,
             "$rotZ": -11.678
@@ -28129,9 +28171,9 @@
         "d4l",
         "box",
         {
-          "x": 0.1,
-          "y": 0.03,
-          "z": 0.04
+          "x": 0.13,
+          "y": 0.05,
+          "z": 0.07
         },
         {
           "x": 40,
@@ -28149,9 +28191,9 @@
           "z": 0
         },
         {
-          "x": 0.3,
-          "y": 0.035,
-          "z": -0.125
+          "x": 0,
+          "y": 0,
+          "z": 0
         },
         {
           "color": [
@@ -28159,7 +28201,12 @@
             0.5,
             0,
             1
-          ]
+          ],
+          "baseTranslationGlobal": {
+            "x": 0.766,
+            "y": -0.634,
+            "z": 0.894
+          }
         }
       ]
     ],
@@ -28172,7 +28219,7 @@
       [
         "door_FL_int",
         "action0",
-        "door_FL"
+        "p408_porta_DE"
       ]
     ],
     "sounds": {
@@ -28248,9 +28295,9 @@
         "d4r",
         "box",
         {
-          "x": 0.1,
-          "y": 0.03,
-          "z": 0.04
+          "x": 0.13,
+          "y": 0.05,
+          "z": 0.07
         },
         {
           "x": -40,
@@ -28268,9 +28315,9 @@
           "z": 0
         },
         {
-          "x": 0.31,
-          "y": 0.06,
-          "z": 0.106
+          "x": 0,
+          "y": 0,
+          "z": 0
         },
         {
           "color": [
@@ -28278,7 +28325,12 @@
             0.5,
             0,
             1
-          ]
+          ],
+          "baseTranslationGlobal": {
+            "x": -0.811,
+            "y": -0.634,
+            "z": 0.874
+          }
         }
       ]
     ],
@@ -28291,7 +28343,7 @@
       [
         "door_FR_int",
         "action0",
-        "door_FR"
+        "p408_porta_DD"
       ]
     ],
     "sounds": {
@@ -28701,24 +28753,6 @@
         "beamDeform": 5000,
         "beamStrength": 5000
       },
-      [
-        "t3ll",
-        "sh2l",
-        {
-          "breakGroup": "tailgatehinge_L",
-          "breakGroupType": 1,
-          "optional": true
-        }
-      ],
-      [
-        "t3rr",
-        "sh2r",
-        {
-          "breakGroup": "tailgatehinge_R",
-          "breakGroupType": 1,
-          "optional": true
-        }
-      ],
       {
         "beamType": "|NORMAL",
         "beamLongBound": 1.0,
@@ -28781,7 +28815,63 @@
       },
       {
         "deformLimitExpansion": 1.2
-      }
+      },
+      {
+        "beamPrecompression": 1,
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamSpring": 101000,
+        "beamDamp": 50
+      },
+      {
+        "beamDeform": 3000,
+        "beamStrength": 12000
+      },
+      [
+        "sh2r",
+        "q3r",
+        {
+          "breakGroup": "shelf_R"
+        }
+      ],
+      [
+        "sh2r",
+        "q2r",
+        {
+          "breakGroup": "shelf_R"
+        }
+      ],
+      [
+        "sh2r",
+        "r4rr",
+        {
+          "breakGroup": "shelf_R"
+        }
+      ],
+      [
+        "sh2l",
+        "q3l",
+        {
+          "breakGroup": "shelf_L"
+        }
+      ],
+      [
+        "sh2l",
+        "q2l",
+        {
+          "breakGroup": "shelf_L"
+        }
+      ],
+      [
+        "sh2l",
+        "r4ll",
+        {
+          "breakGroup": "shelf_L"
+        }
+      ]
     ],
     "triangles": [
       [
@@ -29602,20 +29692,55 @@
             "z": 0
           }
         }
+      ]
+    ],
+    "props": [
+      [
+        "func",
+        "mesh",
+        "idRef:",
+        "idX:",
+        "idY:",
+        "baseRotation",
+        "rotation",
+        "translation",
+        "min",
+        "max",
+        "offset",
+        "multiplier"
       ],
       [
+        "nop",
         "character_head",
-        [
-          "oc408_pas"
-        ],
-        [],
+        "oc408_past",
+        "oc408_pase",
+        "oc408_pasq",
         {
-          "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        1,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
             "x": -0.368,
             "y": 0.218,
             "z": 1.072
           },
-          "rot": {
+          "baseRotationGlobal": {
             "x": 0,
             "y": 0,
             "z": 0
@@ -30737,18 +30862,110 @@
         }
       ],
       [
-        "character_head",
+        "character_torso",
         [
-          "oc408_pas"
+          "oc408_te"
         ],
         [],
         {
           "pos": {
+            "x": 0.385,
+            "y": 0.672,
+            "z": -0.108
+          },
+          "rot": {
+            "x": -15,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      [
+        "character_torso",
+        [
+          "oc408_td"
+        ],
+        [],
+        {
+          "pos": {
+            "x": -0.385,
+            "y": 0.672,
+            "z": -0.108
+          },
+          "rot": {
+            "x": -15,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      [
+        "character_torso",
+        [
+          "oc408_tc"
+        ],
+        [],
+        {
+          "pos": {
+            "x": 0.0,
+            "y": 0.672,
+            "z": -0.108
+          },
+          "rot": {
+            "x": -15,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    ],
+    "props": [
+      [
+        "func",
+        "mesh",
+        "idRef:",
+        "idX:",
+        "idY:",
+        "baseRotation",
+        "rotation",
+        "translation",
+        "min",
+        "max",
+        "offset",
+        "multiplier"
+      ],
+      [
+        "nop",
+        "character_head",
+        "oc408_past",
+        "oc408_pase",
+        "oc408_pasq",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        1,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
             "x": -0.368,
             "y": 0.218,
             "z": 1.072
           },
-          "rot": {
+          "baseRotationGlobal": {
             "x": 0,
             "y": 0,
             "z": 0
@@ -30756,37 +30973,37 @@
         }
       ],
       [
-        "character_torso",
-        [
-          "oc408_te"
-        ],
-        [],
+        "nop",
+        "character_head",
+        "oc408_tet",
+        "oc408_tee",
+        "oc408_teq",
         {
-          "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        1,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
             "x": 0.385,
-            "y": 0.672,
-            "z": -0.108
-          },
-          "rot": {
-            "x": -15,
-            "y": 0,
-            "z": 0
-          }
-        }
-      ],
-      [
-        "character_head",
-        [
-          "oc408_te"
-        ],
-        [],
-        {
-          "pos": {
-            "x": 0.385,
             "y": 1.008,
             "z": 1.037
           },
-          "rot": {
+          "baseRotationGlobal": {
             "x": 0,
             "y": 0,
             "z": 0
@@ -30794,37 +31011,37 @@
         }
       ],
       [
-        "character_torso",
-        [
-          "oc408_td"
-        ],
-        [],
-        {
-          "pos": {
-            "x": -0.385,
-            "y": 0.672,
-            "z": -0.108
-          },
-          "rot": {
-            "x": -15,
-            "y": 0,
-            "z": 0
-          }
-        }
-      ],
-      [
+        "nop",
         "character_head",
-        [
-          "oc408_td"
-        ],
-        [],
+        "oc408_tdt",
+        "oc408_tde",
+        "oc408_tdq",
         {
-          "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        1,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
             "x": -0.385,
             "y": 1.008,
             "z": 1.037
           },
-          "rot": {
+          "baseRotationGlobal": {
             "x": 0,
             "y": 0,
             "z": 0
@@ -30832,37 +31049,37 @@
         }
       ],
       [
-        "character_torso",
-        [
-          "oc408_tc"
-        ],
-        [],
-        {
-          "pos": {
-            "x": 0.0,
-            "y": 0.672,
-            "z": -0.108
-          },
-          "rot": {
-            "x": -15,
-            "y": 0,
-            "z": 0
-          }
-        }
-      ],
-      [
+        "nop",
         "character_head",
-        [
-          "oc408_tc"
-        ],
-        [],
+        "oc408_tct",
+        "oc408_tce",
+        "oc408_tcq",
         {
-          "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        1,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
             "x": 0.0,
             "y": 1.008,
             "z": 1.037
           },
-          "rot": {
+          "baseRotationGlobal": {
             "x": 0,
             "y": 0,
             "z": 0
@@ -32009,35 +32226,31 @@
       },
       [
         "oc408_m00",
-        "f5r"
+        "r1"
       ],
       [
         "oc408_m00",
-        "f5l"
+        "r1rr"
       ],
       [
         "oc408_m00",
-        "f6r"
+        "r1ll"
       ],
       [
         "oc408_m00",
-        "f6l"
+        "r2rr"
       ],
       [
         "oc408_m00",
-        "f7r"
+        "r2ll"
       ],
       [
         "oc408_m00",
-        "f7l"
+        "r4rr"
       ],
       [
         "oc408_m00",
-        "f8r"
-      ],
-      [
-        "oc408_m00",
-        "f8l"
+        "r4ll"
       ],
       [
         "oc408_m00",
@@ -32049,35 +32262,31 @@
       ],
       [
         "oc408_m01",
-        "f5r"
+        "r1"
       ],
       [
         "oc408_m01",
-        "f5l"
+        "r1rr"
       ],
       [
         "oc408_m01",
-        "f6r"
+        "r1ll"
       ],
       [
         "oc408_m01",
-        "f6l"
+        "r2rr"
       ],
       [
         "oc408_m01",
-        "f7r"
+        "r2ll"
       ],
       [
         "oc408_m01",
-        "f7l"
+        "r4rr"
       ],
       [
         "oc408_m01",
-        "f8r"
-      ],
-      [
-        "oc408_m01",
-        "f8l"
+        "r4ll"
       ],
       [
         "oc408_m01",
@@ -32089,35 +32298,31 @@
       ],
       [
         "oc408_m10",
-        "f5r"
+        "r1"
       ],
       [
         "oc408_m10",
-        "f5l"
+        "r1rr"
       ],
       [
         "oc408_m10",
-        "f6r"
+        "r1ll"
       ],
       [
         "oc408_m10",
-        "f6l"
+        "r2rr"
       ],
       [
         "oc408_m10",
-        "f7r"
+        "r2ll"
       ],
       [
         "oc408_m10",
-        "f7l"
+        "r4rr"
       ],
       [
         "oc408_m10",
-        "f8r"
-      ],
-      [
-        "oc408_m10",
-        "f8l"
+        "r4ll"
       ],
       [
         "oc408_m10",
@@ -32129,35 +32334,31 @@
       ],
       [
         "oc408_m11",
-        "f5r"
+        "r1"
       ],
       [
         "oc408_m11",
-        "f5l"
+        "r1rr"
       ],
       [
         "oc408_m11",
-        "f6r"
+        "r1ll"
       ],
       [
         "oc408_m11",
-        "f6l"
+        "r2rr"
       ],
       [
         "oc408_m11",
-        "f7r"
+        "r2ll"
       ],
       [
         "oc408_m11",
-        "f7l"
+        "r4rr"
       ],
       [
         "oc408_m11",
-        "f8r"
-      ],
-      [
-        "oc408_m11",
-        "f8l"
+        "r4ll"
       ],
       [
         "oc408_m11",
@@ -32221,18 +32422,110 @@
         }
       ],
       [
-        "character_head",
+        "character_torso",
         [
-          "oc408_pas"
+          "oc408_te"
         ],
         [],
         {
           "pos": {
+            "x": 0.385,
+            "y": 0.672,
+            "z": -0.108
+          },
+          "rot": {
+            "x": -15,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      [
+        "character_torso",
+        [
+          "oc408_td"
+        ],
+        [],
+        {
+          "pos": {
+            "x": -0.385,
+            "y": 0.672,
+            "z": -0.108
+          },
+          "rot": {
+            "x": -15,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      [
+        "character_torso",
+        [
+          "oc408_tc"
+        ],
+        [],
+        {
+          "pos": {
+            "x": 0.0,
+            "y": 0.672,
+            "z": -0.108
+          },
+          "rot": {
+            "x": -15,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    ],
+    "props": [
+      [
+        "func",
+        "mesh",
+        "idRef:",
+        "idX:",
+        "idY:",
+        "baseRotation",
+        "rotation",
+        "translation",
+        "min",
+        "max",
+        "offset",
+        "multiplier"
+      ],
+      [
+        "nop",
+        "character_head",
+        "oc408_past",
+        "oc408_pase",
+        "oc408_pasq",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        1,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
             "x": -0.368,
             "y": 0.218,
             "z": 1.072
           },
-          "rot": {
+          "baseRotationGlobal": {
             "x": 0,
             "y": 0,
             "z": 0
@@ -32240,37 +32533,37 @@
         }
       ],
       [
-        "character_torso",
-        [
-          "oc408_te"
-        ],
-        [],
+        "nop",
+        "character_head",
+        "oc408_tet",
+        "oc408_tee",
+        "oc408_teq",
         {
-          "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        1,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
             "x": 0.385,
-            "y": 0.672,
-            "z": -0.108
-          },
-          "rot": {
-            "x": -15,
-            "y": 0,
-            "z": 0
-          }
-        }
-      ],
-      [
-        "character_head",
-        [
-          "oc408_te"
-        ],
-        [],
-        {
-          "pos": {
-            "x": 0.385,
             "y": 1.008,
             "z": 1.037
           },
-          "rot": {
+          "baseRotationGlobal": {
             "x": 0,
             "y": 0,
             "z": 0
@@ -32278,37 +32571,37 @@
         }
       ],
       [
-        "character_torso",
-        [
-          "oc408_td"
-        ],
-        [],
-        {
-          "pos": {
-            "x": -0.385,
-            "y": 0.672,
-            "z": -0.108
-          },
-          "rot": {
-            "x": -15,
-            "y": 0,
-            "z": 0
-          }
-        }
-      ],
-      [
+        "nop",
         "character_head",
-        [
-          "oc408_td"
-        ],
-        [],
+        "oc408_tdt",
+        "oc408_tde",
+        "oc408_tdq",
         {
-          "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        1,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
             "x": -0.385,
             "y": 1.008,
             "z": 1.037
           },
-          "rot": {
+          "baseRotationGlobal": {
             "x": 0,
             "y": 0,
             "z": 0
@@ -32316,37 +32609,37 @@
         }
       ],
       [
-        "character_torso",
-        [
-          "oc408_tc"
-        ],
-        [],
-        {
-          "pos": {
-            "x": 0.0,
-            "y": 0.672,
-            "z": -0.108
-          },
-          "rot": {
-            "x": -15,
-            "y": 0,
-            "z": 0
-          }
-        }
-      ],
-      [
+        "nop",
         "character_head",
-        [
-          "oc408_tc"
-        ],
-        [],
+        "oc408_tct",
+        "oc408_tce",
+        "oc408_tcq",
         {
-          "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        1,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
             "x": 0.0,
             "y": 1.008,
             "z": 1.037
           },
-          "rot": {
+          "baseRotationGlobal": {
             "x": 0,
             "y": 0,
             "z": 0

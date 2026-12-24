@@ -190,6 +190,56 @@ nenhuma encosta, nem com o carro vazio.
 
 ---
 
+## Quadro de instrumentos branco (24/12/2026)
+
+- Fundo dos quatro mostradores branco, com números e marcas escuros, como no carro real.
+- Com a ignição ligada a luz é branca, levemente azulada; com os faróis ligados o azul aparece mais.
+- Computador de bordo, hodômetro, luzes-espia, ponteiros e visor central continuam em vermelho.
+- As cores ficam em `DIA` e `NOITE`, no começo de `tools/p408_src/quadro_408.html`.
+
+---
+
+## Passageiros e bagagem no lugar (24/12/2026)
+
+- As três cabeças do banco de trás apareciam embaixo do carro, e a do passageiro da frente sumia. A malha da
+  cabeça tem um deslocamento próprio de 1,19 m; agora ela é um `prop`, como no ocupante original do jogo.
+- Com 2, 5 e 5 pessoas + bagagem, as cabeças continuam no lugar depois de freada, queda, capotagem e reset.
+- A bagagem estava amarrada a nós da frente do carro; agora prende no assoalho do porta-malas.
+
+---
+
+## Abrir portas, capô e porta-malas (24/12/2026)
+
+- **Mouse:** clique na maçaneta, por fora ou por dentro. Capô: borda da frente ou embaixo do painel, à esquerda
+  do volante. Porta-malas: emblema do leão na tampa. Outro clique fecha.
+- **Teclado:** Alt+1 a Alt+4 (portas: dianteira esquerda, dianteira direita, traseira esquerda, traseira direita),
+  Alt+5 (capô), Alt+6 (porta-malas), Alt+7 (abrir ou fechar tudo). Exige fechar e abrir o jogo após instalar.
+- **Menu radial:** Ações do veículo > Características do veículo > Portas, capô e porta-malas.
+- Antes, os pontos de clique estavam nas posições do Vivace, escondidos dentro da malha do 408.
+- Arquivos: `vehicles/vivace/lua/controller/p408Aberturas.lua`, `vehicles/vivace/p408/p408.interaction.json`,
+  `vehicles/vivace/inputmaps/keyboard_p408.json` e o bloco "portas, capo e porta-malas" do `tools/integrate_p408.py`.
+
+---
+
+## Tampa do porta-malas de sedã (24/12/2026)
+
+- A tampa girava na dobradiça do hatch do Vivace, no teto, e parecia flutuar. A dobradiça agora fica na base do
+  vidro traseiro, com batente a 75 graus; abre sozinha e fecha com um clique.
+- O tampão traseiro ficou preso à carroceria (antes subia com a tampa) e um pedaço de forro solto no teto foi removido.
+- Código: `tampa_seda()` em `tools/integrate_p408.py`; recorte `trunkin` em `tools/p408_src/panels.py`.
+
+---
+
+## Farol refeito (24/12/2026)
+
+- Contorno: ponta de baixo seca e borda interna reta, como no 408 2017.
+- Interior: máscara negra com nervuras e filete cromado, dois refletores fundos com frisos, lâmpadas e pisca próprio.
+- O farol baixo é o refletor maior, de fora; o alto é o menor, perto da grade.
+- Frisos e nervuras são texturas calculadas em `tools/p408_src/texturas.py` (nenhuma foto usada).
+- Código: `lamp()` em `tools/build_p408.py`; `head`, `hlA/B/C` e `head_mask1/2` em `tools/p408_src/panels.py`.
+
+---
+
 ## Próximos passos (sugestão de roteiro)
 
 1. **Testar e ajustar números**: dirija, compare o 0–100 com a ficha técnica (o real fica

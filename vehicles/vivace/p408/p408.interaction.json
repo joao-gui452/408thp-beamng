@@ -1,0 +1,47 @@
+{
+  "fileversion": 2,
+  "actions": {
+    "p408_porta_DE": {
+      "order": 900,
+      "onDown": "controller.getControllerSafe('p408Aberturas').alternar('portaDE')",
+      "title": "408: porta dianteira esquerda (motorista)",
+      "desc": "Abre ou fecha"
+    },
+    "p408_porta_DD": {
+      "order": 901,
+      "onDown": "controller.getControllerSafe('p408Aberturas').alternar('portaDD')",
+      "title": "408: porta dianteira direita",
+      "desc": "Abre ou fecha"
+    },
+    "p408_porta_TE": {
+      "order": 902,
+      "onDown": "controller.getControllerSafe('p408Aberturas').alternar('portaTE')",
+      "title": "408: porta traseira esquerda",
+      "desc": "Abre ou fecha"
+    },
+    "p408_porta_TD": {
+      "order": 903,
+      "onDown": "controller.getControllerSafe('p408Aberturas').alternar('portaTD')",
+      "title": "408: porta traseira direita",
+      "desc": "Abre ou fecha"
+    },
+    "p408_capo": {
+      "order": 904,
+      "onDown": "controller.getControllerSafe('p408Aberturas').alternar('capo')",
+      "title": "408: capô",
+      "desc": "Abre ou fecha"
+    },
+    "p408_porta_malas": {
+      "order": 905,
+      "onDown": "controller.getControllerSafe('p408Aberturas').alternar('portaMalas')",
+      "title": "408: porta-malas",
+      "desc": "Abre ou fecha"
+    },
+    "p408_tudo": {
+      "order": 906,
+      "onDown": "controller.getControllerSafe('p408Aberturas').alternarTudo()",
+      "title": "408: abrir/fechar tudo",
+      "desc": "Abre todas as portas, o capô e o porta-malas; se algo já estiver aberto, fecha tudo"
+    }
+  }
+}

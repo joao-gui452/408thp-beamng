@@ -433,6 +433,62 @@
     "materialTag1": "vehicle",
     "version": 1.5
   },
+  "p408_refletor": {
+    "name": "p408_refletor",
+    "mapTo": "p408_refletor",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.86,
+          0.875,
+          0.89,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 0.07,
+        "pixelSpecular": true,
+        "normalMap": "/vehicles/vivace/p408/p408_frisos.normal.png",
+        "normalMapStrength": 1.0
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_mascara": {
+    "name": "p408_mascara",
+    "mapTo": "p408_mascara",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.006,
+          0.006,
+          0.007,
+          1
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.12,
+        "pixelSpecular": true,
+        "normalMap": "/vehicles/vivace/p408/p408_nervura.normal.png",
+        "normalMapStrength": 1.0,
+        "roughnessMap": "/vehicles/vivace/p408/p408_cromo_rough.data.png",
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
   "p408_lowbeam": {
     "name": "p408_lowbeam",
     "mapTo": "p408_lowbeam",
@@ -440,15 +496,16 @@
     "Stages": [
       {
         "baseColorFactor": [
-          0.3,
-          0.33,
-          0.36,
+          0.86,
+          0.875,
+          0.89,
           1
         ],
-        "metallicFactor": 0.25,
-        "roughnessFactor": 0.03,
+        "metallicFactor": 1,
+        "roughnessFactor": 0.07,
         "pixelSpecular": true,
-        "vertColor": true
+        "normalMap": "/vehicles/vivace/p408/p408_frisos.normal.png",
+        "normalMapStrength": 1.0
       },
       {},
       {},
@@ -466,15 +523,16 @@
     "Stages": [
       {
         "baseColorFactor": [
-          0.72,
-          0.74,
-          0.76,
+          0.86,
+          0.875,
+          0.89,
           1
         ],
-        "metallicFactor": 0.95,
-        "roughnessFactor": 0.14,
+        "metallicFactor": 1,
+        "roughnessFactor": 0.07,
         "pixelSpecular": true,
-        "vertColor": true
+        "normalMap": "/vehicles/vivace/p408/p408_frisos.normal.png",
+        "normalMapStrength": 1.0
       },
       {},
       {},
@@ -2052,22 +2110,23 @@
     "Stages": [
       {
         "baseColorFactor": [
-          0.3,
-          0.33,
-          0.36,
+          0.86,
+          0.875,
+          0.89,
           1
         ],
-        "metallicFactor": 0.25,
-        "roughnessFactor": 0.03,
+        "metallicFactor": 1,
+        "roughnessFactor": 0.07,
         "pixelSpecular": true,
-        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_frisos.normal.png",
+        "normalMapStrength": 1.0,
         "emissiveFactor": [
-          0.3,
-          0.33,
-          0.36
+          0.86,
+          0.875,
+          0.89
         ],
-        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
-        "emissiveIntensityNits": 1500
+        "emissiveMap": "/vehicles/vivace/p408/p408_frisos_luz.color.png",
+        "emissiveIntensityNits": 9000
       },
       {},
       {},
@@ -2085,22 +2144,23 @@
     "Stages": [
       {
         "baseColorFactor": [
-          0.3,
-          0.33,
-          0.36,
+          0.86,
+          0.875,
+          0.89,
           1
         ],
-        "metallicFactor": 0.25,
-        "roughnessFactor": 0.03,
+        "metallicFactor": 1,
+        "roughnessFactor": 0.07,
         "pixelSpecular": true,
-        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_frisos.normal.png",
+        "normalMapStrength": 1.0,
         "emissiveFactor": [
-          0.3,
-          0.33,
-          0.36
+          0.86,
+          0.875,
+          0.89
         ],
-        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
-        "emissiveIntensityNits": 9000
+        "emissiveMap": "/vehicles/vivace/p408/p408_frisos_luz.color.png",
+        "emissiveIntensityNits": 22000
       },
       {},
       {},
@@ -2118,22 +2178,23 @@
     "Stages": [
       {
         "baseColorFactor": [
-          0.72,
-          0.74,
-          0.76,
+          0.86,
+          0.875,
+          0.89,
           1
         ],
-        "metallicFactor": 0.95,
-        "roughnessFactor": 0.14,
+        "metallicFactor": 1,
+        "roughnessFactor": 0.07,
         "pixelSpecular": true,
-        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_frisos.normal.png",
+        "normalMapStrength": 1.0,
         "emissiveFactor": [
-          0.72,
-          0.74,
-          0.76
+          0.86,
+          0.875,
+          0.89
         ],
-        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
-        "emissiveIntensityNits": 1500
+        "emissiveMap": "/vehicles/vivace/p408/p408_frisos_luz.color.png",
+        "emissiveIntensityNits": 9000
       },
       {},
       {},
@@ -2151,22 +2212,23 @@
     "Stages": [
       {
         "baseColorFactor": [
-          0.72,
-          0.74,
-          0.76,
+          0.86,
+          0.875,
+          0.89,
           1
         ],
-        "metallicFactor": 0.95,
-        "roughnessFactor": 0.14,
+        "metallicFactor": 1,
+        "roughnessFactor": 0.07,
         "pixelSpecular": true,
-        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_frisos.normal.png",
+        "normalMapStrength": 1.0,
         "emissiveFactor": [
-          0.72,
-          0.74,
-          0.76
+          0.86,
+          0.875,
+          0.89
         ],
-        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
-        "emissiveIntensityNits": 9000
+        "emissiveMap": "/vehicles/vivace/p408/p408_frisos_luz.color.png",
+        "emissiveIntensityNits": 22000
       },
       {},
       {},
@@ -3007,7 +3069,7 @@
           0.02
         ],
         "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
-        "emissiveIntensityNits": 1500
+        "emissiveIntensityNits": 900
       },
       {},
       {},
@@ -3044,7 +3106,7 @@
           0.02
         ],
         "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
-        "emissiveIntensityNits": 9000
+        "emissiveIntensityNits": 2800
       },
       {},
       {},
@@ -3081,7 +3143,7 @@
           0.02
         ],
         "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
-        "emissiveIntensityNits": 1500
+        "emissiveIntensityNits": 900
       },
       {},
       {},
@@ -3118,7 +3180,7 @@
           0.02
         ],
         "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
-        "emissiveIntensityNits": 9000
+        "emissiveIntensityNits": 2800
       },
       {},
       {},

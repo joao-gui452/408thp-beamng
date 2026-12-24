@@ -4,19 +4,19 @@
  "front": "-Y",
  "lamps": {
   "lowbeam": [
-   0.5708896791483977,
-   -2.0523416407706003,
-   0.7183518441496691
+   0.7216456702993589,
+   -1.88781839076571,
+   0.7604334149475043
   ],
   "highbeam": [
-   0.7132912798067081,
-   -1.9067847123538206,
-   0.75379327148038
+   0.5891409036852738,
+   -2.035230545704009,
+   0.7325518247113236
   ],
   "signal": [
-   0.7919387901621053,
-   -1.7793128051579812,
-   0.8289509690264257
+   0.7924035839092283,
+   -1.7396860724420573,
+   0.8159354357709576
   ],
   "tail": [
    0.6937120109754669,
@@ -66,10 +66,10 @@
    "r": 0.0205
   }
  },
- "total_triangles": 1022487,
+ "total_triangles": 1085400,
  "parts": {
   "p408_body": {
-   "triangles": 49667,
+   "triangles": 49660,
    "materials": [
     "p408_black",
     "p408_vao",
@@ -91,7 +91,7 @@
    ]
   },
   "p408_bumper_F": {
-   "triangles": 108109,
+   "triangles": 108107,
    "materials": [
     "p408_paint",
     "p408_chrome",
@@ -290,13 +290,13 @@
    ]
   },
   "p408_fender_FL": {
-   "triangles": 5042,
+   "triangles": 5041,
    "materials": [
     "p408_paint"
    ]
   },
   "p408_fender_FR": {
-   "triangles": 5042,
+   "triangles": 5041,
    "materials": [
     "p408_paint"
    ]
@@ -322,54 +322,56 @@
    ]
   },
   "p408_headlight_L": {
-   "triangles": 13246,
+   "triangles": 41570,
    "materials": [
-    "p408_reflector",
     "p408_headlight_lens",
-    "p408_black",
-    "p408_chrome",
     "p408_gloss",
+    "p408_mascara",
+    "p408_refletor",
+    "p408_chrome",
+    "p408_black",
     "p408_bulb"
    ]
   },
   "p408_headlight_R": {
-   "triangles": 13246,
+   "triangles": 41570,
    "materials": [
-    "p408_reflector",
     "p408_headlight_lens",
-    "p408_black",
-    "p408_chrome",
     "p408_gloss",
+    "p408_mascara",
+    "p408_refletor",
+    "p408_chrome",
+    "p408_black",
     "p408_bulb"
    ]
   },
   "p408_highbeam_L": {
-   "triangles": 128,
+   "triangles": 1920,
    "materials": [
     "p408_highbeam"
    ]
   },
   "p408_highbeam_R": {
-   "triangles": 128,
+   "triangles": 1920,
    "materials": [
     "p408_highbeam"
    ]
   },
   "p408_hood": {
-   "triangles": 9835,
+   "triangles": 9819,
    "materials": [
     "p408_paint",
     "p408_black"
    ]
   },
   "p408_lowbeam_L": {
-   "triangles": 180,
+   "triangles": 1920,
    "materials": [
     "p408_lowbeam"
    ]
   },
   "p408_lowbeam_R": {
-   "triangles": 180,
+   "triangles": 1920,
    "materials": [
     "p408_lowbeam"
    ]
@@ -563,13 +565,13 @@
    ]
   },
   "p408_signal_FL": {
-   "triangles": 162,
+   "triangles": 312,
    "materials": [
     "p408_signal_L"
    ]
   },
   "p408_signal_FR": {
-   "triangles": 162,
+   "triangles": 312,
    "materials": [
     "p408_signal_R"
    ]
@@ -626,7 +628,7 @@
    ]
   },
   "p408_trunklid": {
-   "triangles": 29596,
+   "triangles": 28524,
    "materials": [
     "p408_redd",
     "p408_tail",

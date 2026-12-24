@@ -27,7 +27,7 @@ Seletor de veículos → **Cherrier Vivace** → uma destas configurações:
 **Peso no carro:** Ctrl+W → Peças → *Carga: pessoas no carro*: 1, 2 ou 5 pessoas, ou 5 pessoas com
 bagagem. Em *Ajustes* dá para mudar o peso por pessoa (40 a 130 kg, padrão 75) e a bagagem.
 
-**Quadro:** acende com a ignição e fica mais fraco com os faróis ligados. As luzes (farol, seta,
+**Quadro:** fundo branco com luz azulada e informações em vermelho. Acende com a ignição; com os faróis ligados fica mais fraco e mais azul. As luzes (farol, seta,
 injeção, freio de mão, óleo, bateria, ESP, combustível), a marcha, a autonomia, o consumo médio,
 a velocidade, o hodômetro, a hora e a data são dados reais do jogo. O consumo só aparece
 depois de uns 500 m rodados.
@@ -43,10 +43,10 @@ aparecer inteiro na câmera do motorista.
 
 ## Limites
 
-- Colisão e deformação continuam as do Vivace hatch: a ponta do porta-malas passa dos nodes
-  traseiros e a tampa abre pela articulação do hatch.
+- Colisão e deformação continuam as do Vivace hatch na traseira; só a tampa do porta-malas tem nós
+  próprios, com a dobradiça na base do vidro.
 - Pneu físico 215/45 R17, como na roda original do mod.
-- Não foram testadas batidas. Não há LOD, e o DAE tem 193 MB.
+- Não foram testadas batidas. Não há LOD, e o DAE tem 205 MB.
 - Os espelhos usam material refletivo simples.
 
 ## Gerar de novo

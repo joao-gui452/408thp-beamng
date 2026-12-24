@@ -124,7 +124,15 @@ def _regions():
     R['rw']=Reg(xy,[],(0,4,7,8),[(.587,1.145),(.40,1.163),(.2,1.172),(-.2,1.172),(-.4,1.76),(0,1.775),(.35,1.755),(.640,1.700),(.622,1.40)])
     R['rwin']=Reg(xy,[],(0,3,4,7),[(.560,1.192),(.38,1.208),(.2,1.215),(-.2,1.215),(-.4,1.725),(0,1.738),(.35,1.718),(.608,1.665),(.592,1.40)])
     R['sun']=Reg(xy,[],(),[(.36,-.10),(.395,-.06),(.40,.10),(.40,.38),(.365,.415),(-.36,.415),(-.40,.3),(-.40,-.06),(-.36,-.10)])
-    R['head']=Reg(fr,[B(170,528),B(168,500),B(235,395),B(300,350),B(420,303),B(600,235),B(750,190),B(920,160),B(955,172),B(945,230),B(900,320),B(830,408),B(740,455),B(572,490),B(558,458),B(510,450),B(450,470),B(395,515),B(340,533),B(210,541)],(8,13,14))
+    # farol: ponta de baixo seca e borda interna reta (foto de frente do 408 2017); as bocas dos refletores vem da mesma foto
+    R['head']=Reg(fr,[B(163,528),B(197,470),B(238,402),B(290,354),B(420,302),B(600,235),B(750,190),B(920,157),B(958,166),B(945,225),B(900,318),B(830,408),B(740,455),B(572,490),B(558,458),B(510,450),B(450,470),B(395,515),B(340,535),B(250,545),B(174,547)],(8,13,14))
+    a_=np.array([(1455,692,1),(95,100,1),(820,610,1)],float);k_=np.linalg.solve(a_,fr(tr([B(156,543),B(958,166),B(572,490)])));t_=np.linspace(0,2*np.pi,49)[:-1]
+    for n_,(cx_,cy_,r_) in dict(hlA=(662,415,172),hlB=(1125,520,140),hlC=(322,262,84)).items():
+        c_=np.array([cx_,cy_,1.])@k_;e_=(np.array([cx_+r_,cy_,1.])@k_-c_);R[n_]=Reg(fr,[],tuple(range(48)),[tuple(c_+np.hypot(*e_)*np.array([np.cos(q),np.sin(q)])) for q in t_])
+        for _i in range(40): # mantem a boca dentro da moldura
+            d_=sdpoly(R[n_].P,R['head'].P)+.0165
+            if d_.max()<=0:break
+            R[n_].P=np.where((d_>0)[:,None],R[n_].P+(c_-R[n_].P)*np.minimum(1,(d_[:,None]+3e-4)/np.linalg.norm(c_-R[n_].P,axis=1)[:,None]),R[n_].P)
     fx=np.array([0,.1,.2,.3,.4,.5,.574]);ft=[tuple(q) for q in s.cast(np.column_stack([fx,yfrente(fx)+.045,0*fx]),np.array([[0,0,1.]]),1.7,.4)]
     R['bumpF']=Reg(fr,[*ft,B(600,300),B(760,380),B(830,412),B(930,500),B(1022,622)],(6,7,8,9,12,13,14,15),[(1.42,-.02),(1.42,-.5),(-.2,-.5),(-.2,fr(np.array([ft[0]]))[0,1])])
     R['gril']=Reg(fr,[A(1200,224),A(1610,237),A(1633,250),A(1622,300),A(1562,398),A(1440,492),A(1330,540),A(1250,552),A(1100,552)],(9,10),[(-.05,fr(tr([A(1100,552)]))[0,1]),(-.05,fr(tr([A(1200,224)]))[0,1]+.002)])
@@ -290,7 +298,7 @@ def L():
         add('dinner'+d,'black','cyl',a,(.25,1.06),(.03,.03),lambda p,d=d:I(_('door'+d)(p)-.007,-_('gl'+d)(p)-.004,belt(p)-.012-p[:,2]),off=-.033,depth=0,refine=1)
         for n_,m_,f_ in(('up','soft',lambda p,d=d:I(zsplit(p)-.007-p[:,2],p[:,2]-belt(p)-.030,-_('gl'+d)(p)-.006)),('in','leather',lambda p:I(p[:,2]-zsplit(p)-.032,zarm(p)-.045-p[:,2])),('lo','black',lambda p:p[:,2]-zarm(p)+.045)):
             add('dp'+d+n_,m_,'side',a,(.30,1.10),(.012,.0095),lambda p,d=d,f_=f_:I(_('door'+d)(p)+.012,-wheels(p)+.02,f_(p)),off=lambda q,p,d=d,n_=n_:-dpanel(p,d,n_=='up'),depth=0,refine=2)
-    add('hood','paint','top',(-.90,.90),(-2.16,-1.10),(.024,.024),lambda p:_('hood')(p)+G2,curv=1)
+    add('hood','paint','top',(-.90,.90),(-2.16,-1.10),(.024,.024),lambda p:I(_('hood')(p)+G2,np.where(p[:,1]<-1.3,.0018-_('head')(p),-1)),curv=1)
     add('cowl','black','top',(-.76,.76),(-1.46,-1.08),(.02,.012),lambda p:cowlR(p)+.001,off=-.007,depth=.004)
     add('ws_frit','gloss','top',(-.76,.76),(-1.46,-.18),(.02,.02),lambda p:I(_('ws')(p)+.003,-_('wsin')(p)),off=-.003,depth=.022,band=True,refine=2)
     add('ws','glass','top',(-.76,.76),(-1.46,-.18),(.045,.045),lambda p:_('wsin')(p)-.003,off=-.0045,depth=0,refine=1)
@@ -309,9 +317,11 @@ def L():
     add('chrm','chrome','fr',(.3,1.05),(-.28,.12),(.008,.008),lambda p:I(_('chrm')(p),-_('drl')(p)),off=lambda d,p:.001+.0055*np.sin(np.pi/2*np.clip(-d/.010,0,1)),depth=.02,band=True,refine=2)
     add('drl','drl','fr',(.3,1.05),(-.28,.12),(.012,.012),lambda p:_('drl')(p)+.0004,off=.0035,depth=.012,refine=2)
     add('fogp','black','fr',(.3,1.05),(-.28,.12),(.012,.012),lambda p:_('fogp')(p)-.001,off=lambda d,p:-.004-.040*np.clip((.0-d)/.045,0,1)**1.0,depth=0)
-    add('head_glass','lens','fr',(.4,1.35),(-.02,.62),(.022,.022),lambda p:_('head')(p)+.0012,off=.0005,depth=.012)
-    add('head_rim','black','fr',(.4,1.35),(-.02,.62),(.012,.012),lambda p:I(_('head')(p)+.0012,-.0060-_('head')(p)),off=.0010,depth=.03,band=True,refine=2)
-    add('head_bucket','reflector','fr',(.4,1.35),(-.02,.62),(.013,.013),lambda p:_('head')(p)+.002,off=lambda d,p:-.012-.045*np.clip(-(d+.002)/.026,0,1),depth=0)
+    add('head_glass','lens','fr',(.4,1.35),(-.02,.62),(.022,.022),lambda p:_('head')(p)+.0012,off=.0005,depth=0)
+    add('head_rim','gloss','fr',(.4,1.35),(-.02,.62),(.012,.012),lambda p:I(_('head')(p)+.0012,-.0060-_('head')(p)),off=.0010,depth=.03,band=True,refine=2)
+    bocas=lambda p:np.minimum(np.minimum(_('hlA')(p),_('hlB')(p)),_('hlC')(p))
+    add('head_mask1','gloss','fr',(.4,1.35),(-.02,.62),(.012,.012),lambda p:I(_('head')(p)+.002,-.0155-_('head')(p)),off=-.007,depth=.018,refine=2)
+    add('head_mask2','mascara','fr',(.4,1.35),(-.02,.62),(.012,.012),lambda p:I(_('head')(p)+.0148,-bocas(p)),off=-.0235,depth=.004,refine=2)
     add('tlO','redd','re',(.5,1.35),(-.02,.50),(.02,.02),lambda p:_('tlO')(p)+.0012,off=.001,depth=.012)
     add('tlI','redd','re',(.2,.9),(-.02,.45),(.016,.016),lambda p:_('tlI')(p)+.0012,off=.001,depth=.012)
     pt=lambda n,m,f,o=.0022:add(n,m,'re',(.2,1.35),(-.02,.45),(.012,.012),f,off=o,depth=.003)
@@ -339,7 +349,7 @@ def L():
     add('quarterin','black','cyl',(.70,2.30),(-.42,1.10),(.03,.026),lambda p:I(bodyside(p)-.008,.0015-fendcut(p)),off=-.012,depth=0,refine=1) # face interna da lateral: sem ela se ve a rua
     add('latin','soft','cyl',(.80,1.78),(-.10,.55),(.03,.03),lambda p:I(-.030-_('doorR')(p),-.004-_('archR')(p),p[:,2]-.93,p[:,1]-1.76),off=-.027,depth=0,refine=1)
     add('hoodin','black','top',(-.90,.90),(-2.16,-1.10),(.035,.035),lambda p:_('hood')(p)+.012,off=lambda d,p:-.010-.012*np.clip(-d/.05,0,1)-.010*np.clip(np.sin(p[:,0]*18)*np.sin(p[:,1]*16)*3,0,1)*np.clip(-d/.10-.4,0,1),depth=0)
-    add('trunkin','carpet','tk',(-.74,.74),(-.16,2.7),(.035,.045),lambda p:I(_('trunk')(p)+.012,.012-_('rw')(p)),off=lambda d,p:-.010-.016*np.clip(-d/.04,0,1),depth=0)
+    add('trunkin','carpet','tk',(-.74,.74),(-.16,2.7),(.035,.045),lambda p:I(_('trunk')(p)+.012,1.704-p[:,1],.012-_('rw')(p)),off=lambda d,p:-.010-.016*np.clip(-d/.04,0,1),depth=0)
     add('ws_fin','black','top',(-.76,.76),(-1.46,-.18),(.04,.04),lambda p:I(_('ws')(p)+.003,-_('wsin')(p)),off=-.012,depth=0)
     add('rw_fin','black','top',(-.70,.70),(1.10,1.82),(.04,.04),lambda p:I(_('rw')(p)+.003,-_('rwin')(p)),off=-.012,depth=0)
     return J
@@ -361,7 +371,7 @@ def fendcut(p):
     if 'fc' not in R:
         c=yz(tr([D(620,362),S(738,375)]));R['fc']=np.concatenate([[[-1.6,c[0,1]+.02]],c,yz(tr([S(804,372)])),[[-.7,c[-1,1]],[-.7,-1],[-2.6,-1],[-2.6,c[0,1]+.05]]])
     return sdpoly(yz(p),R['fc'])
-MIR={'fender','quarter','rocker','sail','doorF','doorR','trimF','trimR','glassF','glassR','dinnerF','dinnerR','chrm','drl','fogp','head_glass','head_rim','head_bucket','tlO','tlI','exO','exI','rrf','jamb','inner','jambin','latin','quarterin','dpFup','dpFin','dpFlo','dpRup','dpRin','dpRlo','fuel','tl_brake','tl_dark','tl_rev','tl_sig','tlI_rev','tlI_brake','tlO_l','tlI_l','tl_guia','tl_lat','tl_lat2','tlI_guia','tlI_mid','tlI_cel'}
+MIR={'fender','quarter','rocker','sail','doorF','doorR','trimF','trimR','glassF','glassR','dinnerF','dinnerR','chrm','drl','fogp','head_glass','head_rim','head_mask1','head_mask2','tlO','tlI','exO','exI','rrf','jamb','inner','jambin','latin','quarterin','dpFup','dpFin','dpFlo','dpRup','dpRin','dpRlo','fuel','tl_brake','tl_dark','tl_rev','tl_sig','tlI_rev','tlI_brake','tlO_l','tlI_l','tl_guia','tl_lat','tl_lat2','tlI_guia','tlI_mid','tlI_cel'}
 def work(a):
     n,out=a;t=time.time();mat,ar,k=L()[n]
     try:V,N,F=panel(*ar,**k)

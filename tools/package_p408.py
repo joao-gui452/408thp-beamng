@@ -11,7 +11,7 @@ dist=ROOT/'dist';dist.mkdir(exist_ok=True)
 target=dist/'peugeot_408_thp_3d_experimental.zip'
 with zipfile.ZipFile(target,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=8) as z:
     for path in sorted((ROOT/'vehicles').rglob('*')):
-        if path.is_file() and path.suffix in {'.dae','.jbeam','.json','.pc','.png','.dds','.html'}:
+        if path.is_file() and path.suffix in {'.dae','.jbeam','.json','.pc','.png','.dds','.html','.lua'}:
             z.write(path,path.relative_to(ROOT).as_posix())
     for name in ('MODELOS_3D.md','LEIA-ME_408.md'):z.write(ROOT/name,name)
 with zipfile.ZipFile(target) as z:
