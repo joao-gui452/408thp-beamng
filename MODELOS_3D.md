@@ -43,10 +43,10 @@ aparecer inteiro na câmera do motorista.
 
 ## Limites
 
-- Colisão e deformação continuam as do Vivace hatch: a ponta do porta-malas passa dos nodes
-  traseiros e a tampa abre pela articulação do hatch.
+- Colisão e deformação continuam as do Vivace hatch na traseira; só a tampa do porta-malas tem nós
+  próprios, com a dobradiça na base do vidro.
 - Pneu físico 215/45 R17, como na roda original do mod.
-- Não foram testadas batidas. Não há LOD, e o DAE tem 193 MB.
+- Não foram testadas batidas. Não há LOD, e o DAE tem 205 MB.
 - Os espelhos usam material refletivo simples.
 
 ## Gerar de novo

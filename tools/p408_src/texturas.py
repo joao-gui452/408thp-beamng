@@ -23,6 +23,9 @@ def gerar(O):
     # plastico injetado: gravacao fina e irregular
     g=noise(.05,.16);normal_map(J('p408_grao.normal.png'),np.tanh(g*1.2),.30);png_img(J('p408_grao_rough.data.png'),155+8*noise(.06,.2))
     normal_map(J('p408_lente.normal.png'),np.abs(np.sin(xx*8*np.pi))**.7+.35*np.abs(np.sin(yy*8*np.pi))**.7,1.1)
+    # farol: frisos verticais do refletor (com quebras em blocos), o mesmo desenho aceso, e nervuras horizontais da mascara
+    f=np.abs(np.sin(xx*8*np.pi))**.8;bl=np.floor(yy*4)%2;q=np.where(bl>0,np.abs(np.sin((xx*8+.5)*np.pi))**.8,f);normal_map(J('p408_frisos.normal.png'),q,3.4);png_img(J('p408_frisos_luz.color.png'),70+185*q**1.5*(.75+.25*bl))
+    normal_map(J('p408_nervura.normal.png'),np.clip(1.9-np.abs((yy*6)%1-.5)*7,0,1),3.0)
     # couro: poros em celulas com vales finos + dobras suaves; brilho gasto irregular
     a,b=cells(46);e=sm(.02,.30,b-a);c,d=cells(18);w=sm(.0,.10,d-c);H=e*(.85+.15*noise(.04,.08).clip(-1,1))+.35*w;normal_map(J('p408_couro.normal.png'),H,.62)
     png_img(J('p408_couro_rough.data.png'),170-34*e+4*noise(.1,.4));png_img(J('p408_couro.color.png'),205+34*e)
@@ -61,4 +64,5 @@ def aplicar(short,stage,rough):
      'headliner':lambda:put('p408_malha',.6,None,None,'p408_malha'),'tecido':lambda:put('p408_carpete',.6,None,None,'p408_carpete'),'carpet':lambda:put('p408_carpete',1.,None,None,'p408_carpete'),'mat':lambda:put('p408_carpete',.8,None,None,'p408_carpete'),'belt':lambda:put('p408_cinto',.8),
      'satin':lambda:put('p408_escovado',.6,'p408_escovado',.50),'alloy_side':lambda:put('p408_fundido',.45,'p408_fundido',.62),'alloy_dark':lambda:put('p408_fundido',.45,'p408_fundido',.6),'caliper':lambda:put('p408_fundido',.8,'p408_fundido',.85),
      'alloy':lambda:put('p408_torneado',.5,'p408_torneado',.42),'chrome':lambda:put(None,1,'p408_cromo',.11),'gloss':lambda:put(None,1,'p408_cromo',.10),'badge':lambda:put(None,1,'p408_cromo',.24),'disc':lambda:put('p408_torneado',.7,'p408_torneado',.5)}
+    k.update({n:(lambda:put('p408_frisos',1.)) for n in('refletor','lowbeam','highbeam')});k['mascara']=lambda:put('p408_nervura',1.,'p408_cromo',.12)
     if short in k:k[short]()

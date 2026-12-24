@@ -110,6 +110,38 @@ for peca,gat,centro,tam,acao in ABRE:
     if 'actionsEnabled' in p:p['actionsEnabled']=[['id'],[acao]]
 body['actionsEnabled']=[['id'],['p408_tudo']]
 body['controller'].append(['p408Aberturas',{}])
+# --- tampa de seda: a do Vivace e de hatch e girava no teto. Os nos vao para a tampa do 408 e a dobradica para a base do vidro.
+TN={'t1':(0,1.72,1.150),'t1l':(.60,1.72,1.130),'t2ll':(.64,1.90,1.090),'t2l':(.33,1.94,1.140),'t2':(0,1.95,1.145),'t3ll':(.63,2.12,1.080),'t3l':(.25,2.19,1.100),'t4ll':(.607,2.169,.928),'t4l':(.28,2.21,.954),'t4':(0,2.22,.957),'t5ll':(.563,2.15,.75),'t5l':(.277,2.212,.735),'t5':(0,2.222,.735),'t6':(0,1.92,.80)}
+BN={'rf3l':(.58,.961,1.38),'rf4l':(.58,1.455,1.294)} # nos da carroceria usados para calcular o batente
+def tampa_seda(p):
+    for r in p['nodes']:
+        if isinstance(r,list) and r[0] in TN or isinstance(r,list) and r[0].replace('r','l') in TN:
+            x,y,z=TN[r[0].replace('r','l')];r[1:4]=[-x if 'r' in r[0] else x,y,z]
+    ab=[];SUP=False
+    for r in p['beams']:
+        if isinstance(r,dict) and 'beamType' in r:SUP=r['beamType']=='|SUPPORT' and r.get('beamLongBound')==3
+        if isinstance(r,list) and len(r)>1 and not r[1].startswith('t') and r[0]!='id1:':
+            a,b=r[0],r[1];lado=a[-1]
+            if SUP: # apoios: so os que seguram a tampa fechada
+                if a[:2] in('t1','t2') or a in('t3rr','t3ll'):continue
+            elif a[:2]=='t1': # dobradica
+                r[1]={'rf3'+lado:'q3'+lado,'rf4':'q2'+lado}.get(b,b)
+        ab.append(r)
+    for r in ab: # amortecedores: a tampa curta pesa menos no braco que a de hatch; com a mola de 300 ela nao fechava
+        if isinstance(r,dict) and r.get('beamSpring')==300:r.update(beamSpring=230,beamDamp=120)
+    p['tailgateCoupler'].update(closeForceMagnitude=900,closeForceDuration=2.5)
+    # batente: a uns 75 graus, medido com a tampa girando em t1
+    cos,sin=np.cos,np.sin;e,Y0,Z0=np.radians(75),TN['t1l'][1],TN['t1l'][2];x,y,z=TN['t3l'];dy,dz=y-Y0,z-Z0;ab_=np.array([x,Y0+dy*cos(e)-dz*sin(e),Z0+dy*sin(e)+dz*cos(e)]);fe=np.array([x,y,z]);fim=[{'beamType':'|SUPPORT','beamLongBound':3},{'beamSpring':60000,'beamDamp':900},{'beamDeform':9000,'beamStrength':60000}]
+    for n,pos in BN.items():
+        k=np.linalg.norm(ab_-pos)/np.linalg.norm(fe-pos);fim.append({'beamPrecompression':round(float(k),3)})
+        for l in 'rl':fim.append(['t3'+l,n[:-1]+l,{'breakGroup':'tailgatehinge_'+l.upper()}])
+    p['beams']=ab+fim+[{'beamPrecompression':1,'beamType':'|NORMAL','beamLongBound':1.0,'beamShortBound':1.0}]
+tampa_seda(new['p408_trunklid'])
+sh=new['p408_shelf']['beams'];novo=[]
+for r in sh: # tampao fixo: num seda ele nao sobe com a tampa
+    if isinstance(r,list) and r[0] in('t3ll','t3rr'):continue
+    novo.append(r)
+new['p408_shelf']['beams']=novo+[{'beamPrecompression':1,'beamType':'|NORMAL','beamLongBound':1.0,'beamShortBound':1.0},{'beamSpring':101000,'beamDamp':50},{'beamDeform':3000,'beamStrength':12000}]+[['sh2'+l,b+l,{'breakGroup':'shelf_'+l.upper()}] for l in 'rl' for b in('q3','q2','r4'+l)]
 # --- carga: ocupantes com peso regulavel (presos as estruturas dos bancos)
 PESSOAS=[('mot',.368,'F',1),('pas',-.368,'F',-1),('te',.385,'R',1),('td',-.385,'R',-1),('tc',0.,'R',0)]
 def carga(nome,titulo,quem,bagagem=False):
@@ -183,7 +215,7 @@ png(OUT/'p408_glass_opacity.data.png',(168,168,168,255))
 png(OUT/'p408_lens_opacity.data.png',(26,26,26,255))
 import sys;sys.path.insert(0,str(ROOT/'tools/p408_src'));import texturas;texturas.gerar(OUT)
 
-specs=json.loads((MODELS/'material_specs.json').read_text());mats={};SEMAO=('glass','glassd','glass_damaged','headlight_lens','lens','mirror','nav','lcd','quadro','digit','amber','drl','bulb')
+specs=json.loads((MODELS/'material_specs.json').read_text());mats={};SEMAO=('refletor','lowbeam','highbeam','glass','glassd','glass_damaged','headlight_lens','lens','mirror','nav','lcd','quadro','digit','amber','drl','bulb')
 for name,s in specs.items():
     stage={'baseColorFactor':s['color'],'metallicFactor':s['metal'],'roughnessFactor':s['rough'],'pixelSpecular':True}
     m={'name':name,'mapTo':name,'class':'Material','Stages':[stage,{}, {}, {}],'dynamicCubemap':True,'materialTag0':'beamng','materialTag1':'vehicle','version':1.5}
@@ -211,10 +243,11 @@ q_=copy.deepcopy(mats['p408_quadro_on']);q_['name']=q_['mapTo']='p408_quadro_noi
 q_=copy.deepcopy(mats['p408_glass']);q_['name']=q_['mapTo']='p408_quadro';q_['Stages'][0]['opacityFactor']=0;mats['p408_quadro']=q_ # desligado: transparente, aparecem os mostradores brancos
 aceso('p408_nav',420,[1,1,1],'@vivace_gps_screen');aceso('p408_digit',700,[1,.05,.012]);aceso('p408_amber',500,[1,.40,.02]);aceso('p408_dial',22,[1,.96,.90]);aceso('p408_needle',420,[1,.06,.015]);aceso('p408_print',30,[1,.55,.35])
 for name in functions:
-    for suffix,intensity in {'p408_tail':[('_on',2600),('_on_intense',9000)],'p408_taild':[('_on',1000),('_on_intense',3800)],'p408_lente':[('_on',60),('_on_intense',260)],'p408_lente2':[('_on',260),('_on_intense',1100)]}.get(name,[('_on',1500),('_on_intense',9000)]):
+    for suffix,intensity in {'p408_tail':[('_on',2600),('_on_intense',9000)],'p408_taild':[('_on',1000),('_on_intense',3800)],'p408_lente':[('_on',60),('_on_intense',260)],'p408_lente2':[('_on',260),('_on_intense',1100)],'p408_signal_L':[('_on',900),('_on_intense',2800)],'p408_signal_R':[('_on',900),('_on_intense',2800)],'p408_lowbeam':[('_on',9000),('_on_intense',22000)],'p408_highbeam':[('_on',9000),('_on_intense',22000)]}.get(name,[('_on',1500),('_on_intense',9000)]):
         n=name+suffix;m=copy.deepcopy(mats[name]);m['name']=m['mapTo']=n
         stage=m['Stages'][0];stage['emissiveFactor']=[1,.012,.006] if name[5:] in('tail','taild','lente','lente2') else [1,.36,.02] if 'seta' in name else specs[name]['color'][:3]
         stage['emissiveMap']='/vehicles/vivace/p408/p408_white.color.png';stage['emissiveIntensityNits']=intensity
+        if name in('p408_lowbeam','p408_highbeam'):stage['emissiveMap']='/vehicles/vivace/p408/p408_frisos_luz.color.png'
         mats[n]=m
 (OUT/'p408.materials.json').write_text(json.dumps(mats,indent=2)+'\n',encoding='utf-8')
 

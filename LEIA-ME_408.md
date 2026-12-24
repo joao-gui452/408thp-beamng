@@ -221,6 +221,25 @@ nenhuma encosta, nem com o carro vazio.
 
 ---
 
+## Tampa do porta-malas de sedã (24/12/2026)
+
+- A tampa girava na dobradiça do hatch do Vivace, no teto, e parecia flutuar. A dobradiça agora fica na base do
+  vidro traseiro, com batente a 75 graus; abre sozinha e fecha com um clique.
+- O tampão traseiro ficou preso à carroceria (antes subia com a tampa) e um pedaço de forro solto no teto foi removido.
+- Código: `tampa_seda()` em `tools/integrate_p408.py`; recorte `trunkin` em `tools/p408_src/panels.py`.
+
+---
+
+## Farol refeito (24/12/2026)
+
+- Contorno: ponta de baixo seca e borda interna reta, como no 408 2017.
+- Interior: máscara negra com nervuras e filete cromado, dois refletores fundos com frisos, lâmpadas e pisca próprio.
+- O farol baixo é o refletor maior, de fora; o alto é o menor, perto da grade.
+- Frisos e nervuras são texturas calculadas em `tools/p408_src/texturas.py` (nenhuma foto usada).
+- Código: `lamp()` em `tools/build_p408.py`; `head`, `hlA/B/C` e `head_mask1/2` em `tools/p408_src/panels.py`.
+
+---
+
 ## Próximos passos (sugestão de roteiro)
 
 1. **Testar e ajustar números**: dirija, compare o 0–100 com a ficha técnica (o real fica

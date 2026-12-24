@@ -20,7 +20,7 @@ M=dict(paint=((.50,.52,.54),.82,.30,1,0),chrome=((.78,.80,.82),1,.09,1,0),black=
  vao=((.002,.002,.002),0,1.,1,0),
  rubber=((.018,.018,.0185),0,.72,1,0),trim=((.035,.036,.04),0,.8,1,0),glass=((.008,.012,.012),0,.0,.70,0),glassd=((.008,.010,.012),.1,.05,1,0),glass_damaged=((.2,.23,.25),.05,.7,.8,0),
  headlight_lens=((.10,.11,.12),0,.02,.08,0),reflector=((.16,.165,.175),.80,.30,1,0),bulb=((.9,.93,.96),.1,.05,1,0),red=((.34,.003,.006),.1,.05,1,0),redd=((.035,.001,.002),.2,.12,1,0),
- lowbeam=((.30,.33,.36),.25,.03,1,0),highbeam=((.72,.74,.76),.95,.14,1,0),drl=((.92,.95,1.),.1,.15,1,.6),fog=((.62,.64,.66),.92,.16,1,0),chmsl=((.42,.004,.008),.05,.07,1,0),brake=((.42,.004,.008),.05,.07,1,.05),reverse=((.50,.52,.54),.3,.12,1,0),
+ refletor=((.86,.875,.89),1,.07,1,0),mascara=((.006,.006,.007),.1,.12,1,0),lowbeam=((.86,.875,.89),1,.07,1,0),highbeam=((.86,.875,.89),1,.07,1,0),drl=((.92,.95,1.),.1,.15,1,.6),fog=((.62,.64,.66),.92,.16,1,0),chmsl=((.42,.004,.008),.05,.07,1,0),brake=((.42,.004,.008),.05,.07,1,.05),reverse=((.50,.52,.54),.3,.12,1,0),
  lente=((.20,.002,.004),.05,.06,1,0),lente2=((.30,.003,.006),.05,.07,1,0),taild=((.40,.006,.008),.05,.10,1,.6),tail=((.60,.012,.012),0,.16,1,1.6),box=((.022,.003,.003),.3,.10,1,0),seta_L=((.045,.030,.018),.4,.10,1,0),seta_R=((.045,.030,.018),.4,.10,1,0),
  signal_L=((.90,.36,.02),.1,.15,1,0),signal_R=((.90,.36,.02),.1,.15,1,0),mirror=((.8,.82,.84),1,.02,1,0),plate=((.55,.56,.57),.2,.45,1,0),plate_text=((.015,.015,.015),0,.6,1,0),alloy=((.86,.87,.88),.9,.30,1,0),alloy_side=((.24,.245,.255),.70,.36,1,0),disc=((.42,.41,.40),1,.32,1,0),capa=((.085,.087,.09),.6,.35,1,0),badge=((.80,.81,.83),.85,.22,1,0),caliper=((.10,.10,.10),.5,.5,1,0),alloy_dark=((.10,.10,.11),.7,.35,1,0),
  soft=((.105,.108,.115),0,.62,1,0),leather=((.100,.102,.107),0,.46,1,0),perf=((.105,.107,.112),0,.52,1,0),stitch=((.42,.42,.41),0,.8,1,0),satin=((.62,.63,.65),1,.28,1,0),headliner=((.66,.65,.62),0,.95,1,0),tecido=((.085,.085,.09),0,.95,1,0),
@@ -122,7 +122,7 @@ def fsurf(q):
 # --- pecas recortadas
 DEST=dict(fender='fender_F{}',quarter='quarterpanel_{}',quarterin='quarterpanel_{}',rocker='sideskirt_{}',sail='body',doorF='door_F{}',doorR='door_R{}',trimF='door_F{}',trimR='door_R{}',dinnerF='door_F{}',dinnerR='door_R{}',
  glassF='doorglass_F{}',glassR='doorglass_R{}',hood='hood',ws_frit='windshield',ws='windshield',roof='roof',sun='sunroof',rw_frit='body',rw='rearwindow',trunk='trunklid',bumpF='bumper_F',gril_bg='bumper_F',gril_frame='bumper_F',
- intk='bumper_F',gcen='bumper_F',chrm='bumper_F',drl='drl_{}',fogp='bumper_F',head_glass='headlight_{}',head_rim='headlight_{}',head_bucket='headlight_{}',tlO='taillight_{}',tlI='trunklid',tl_brake='brakelight_{}',tl_dark='taillight_{}',
+ intk='bumper_F',gcen='bumper_F',chrm='bumper_F',drl='drl_{}',fogp='bumper_F',head_glass='headlight_{}',head_rim='headlight_{}',head_mask1='headlight_{}',head_mask2='headlight_{}',tlO='taillight_{}',tlI='trunklid',tl_brake='brakelight_{}',tl_dark='taillight_{}',
  tl_rev='reverse_{}',tl_sig='signal_R{}',tlI_rev='trunklid',tlI_brake='trunklid',tlO_l='taillight_{}',tlI_l='trunklid',tl_guia='taillight_{}',tl_lat='taillight_{}',tl_lat2='taillight_{}',tlI_guia='trunklid',tlI_mid='trunklid',tlI_cel='trunklid',bumpR='bumper_R',plr='bumper_R',diff='bumper_R',exO='bumper_R',exI='bumper_R',rrf='bumper_R',rfog='bumper_R',inner='roof_int',ws_fin='roof_int',rw_fin='roof_int',jambin='roof_int',latin='roof_int',hoodin='hood',trunkin='trunklid',**{'dp'+d+k:'doorpanel_'+d+'{}' for d in 'FR' for k in('up','in','lo')})
 for f in sorted(PAN.glob('*.npz')):
     d=np.load(f);n=f.stem;mt=str(d['mat']);m=(d['V'],d['N'],d['F']);dst='p408_'+DEST.get(n,'body')
@@ -173,19 +173,36 @@ p,n=on('f',pn.B(585,935)[1:]);c=p[0]-n[0]*.024;ax=np.array([.42,-1,0])
 both('p408_bumper_F','black',lathe(c,ax,[(.052,-.005),(.046,.014),(.040,.012),(.040,.004)]));both('p408_bumper_F','fog',lathe(c,ax,[(.041,.006),(.036,-.006),(.022,-.018),(.004,-.022)]));both('p408_bumper_F','bulb',dome(c-ax*.020,ax,.009,.014,14));both('p408_bumper_F','headlight_lens',dome(c+ax*.007,ax,.041,.008))
 # faróis: refletores
 LAMPS={}
-def lamp(c,ax,r,part,mat,proj):
-    LAMPS[mat]=[float(v) for v in c]
-    ax=np.asarray(ax,float)/np.linalg.norm(ax)
-    both('p408_headlight_{}','chrome',lathe(c,ax,[(r*1.12,.004),(r*1.02,.007),(r*.94,-.002),(r*.72,-.012)]))
-    if proj:both('p408_headlight_{}','gloss',lathe(c,ax,[(r*.74,-.012),(r*.62,-.004),(r*.60,-.004)]));both(part,mat,dome(c-ax*.006,ax,r*.60,r*.36))
-    else:both(part,mat,lathe(c,ax,[(r*.72,-.012),(r*.40,-.020),(.004,-.022)]));both('p408_headlight_{}','bulb',dome(c-ax*.018,ax,.011,.016,14))
-for px,r,part,mat,ax,pr in((pn.B(385,435),.047,'p408_lowbeam_{}','lowbeam',(.35,-1,.05),True),(pn.B(690,365),.052,'p408_highbeam_{}','highbeam',(.45,-1,.05),False)):
-    p,n=on(px[0],px[1:]);lamp(p[0]-n[0]*.030,ax,r,part,mat,pr)
-# molduras cromadas do conjunto optico e nervuras do refletor
-LAMPS['signal']=[float(v) for v in pn.tr([pn.B(848,258)])[0]];LAMPS['tail']=[float(v) for v in pn.tr([pn.E(430,400)])[0]]
-for q0,q1,h_ in((pn.B(462,470),pn.B(590,425),.0055),(pn.B(330,505),pn.B(462,485),.0045),(pn.B(560,300),pn.B(800,205),.0045),(pn.B(770,420),pn.B(880,300),.0045)):
-    p=pn.tr([q0,q1]);q=p[0]+(p[1]-p[0])*np.linspace(0,1,13)[:,None];q=sf.cast(q-np.array([.5,-1,0])*.4,np.array([[.447,-.894,0]])*-1 if 0 else np.array([[-.447,.894,0]]),-1,1.2) if 0 else q;both('p408_headlight_{}','chrome',tube(q-sf.grad(q)*.022,h_,8,.009))
-p,n=on('f',pn.B(848,258)[1:]);both('p408_headlight_{}','chrome',lathe(p[0]-n[0]*.030,(.7,-.7,.25),[(.034,.010),(.031,.012),(.026,.0),(.004,-.006)],28));both('p408_signal_F{}','signal',dome(p[0]-n[0]*.022,(.7,-.7,.25),.021,.012,18),sig=True)
+def lamp(boca,ax,prof,part,mat,sig,bulbo):
+    """refletor parabolico que nasce no recorte da mascara, profundo; o miolo e' a malha que acende"""
+    q=R[boca].P;p,n=fsurf(q);Q=p-n*.024;ax=np.asarray(ax,float)/np.linalg.norm(ax);c=Q.mean(0);LAMPS[mat]=[float(v) for v in c]
+    k=np.linspace(0,1,len(Q)+1);t=np.linspace(0,1,81)[:-1];Q=np.stack([np.interp(t,k,np.r_[Q[:,i],Q[:1,i]]) for i in range(3)],1)
+    A=c-ax*prof;h=(Q-A)@ax;l=Q-A-np.outer(h,ax);u=np.cross(ax,[0,0,1.]);u/=np.linalg.norm(u);v=np.cross(u,ax)
+    def anel(S):
+        return A+l[:,None]*S[None,:,None]+ax*(h[:,None]*S[None,:]**2)[...,None] # os frisos sao relevo de textura (p408_frisos)
+    olho=c+ax*.5
+    both('p408_headlight_{}','refletor',vira(gridmesh(anel(np.linspace(.76,1,7)),closeu=True),olho))
+    m_=vira(gridmesh(anel(np.linspace(.16,.76,13)),closeu=True),olho)
+    if sig:both('p408_headlight_{}','refletor',m_)
+    else:both(part,mat,m_)
+    both('p408_headlight_{}','chrome',tube(np.concatenate([Q,Q[:2]])+ax*.0012,.0015,8,cap=False)) # aro da boca
+    r=np.linalg.norm(l,axis=1).mean()*.16+.002;b=A+ax*(h.mean()*.16**2)
+    both('p408_headlight_{}','black',lathe(b,ax,[(r*1.05,-.002),(r*1.05,.004),(r*.72,.006),(r*.68,-.004),(.001,-.004)],28))
+    if sig:both(part,mat,lathe(b,ax,[(bulbo,.0),(bulbo,.018)],24),sig=True);both(part,mat,dome(b+ax*.018,ax,bulbo,bulbo*1.05,24,7),sig=True)
+    else:
+        both('p408_headlight_{}','bulb',lathe(b,ax,[(bulbo,.0),(bulbo,.030)],20));both('p408_headlight_{}','chrome',lathe(b,ax,[(bulbo*1.32,.026),(bulbo*1.32,.040),(bulbo*1.05,.045),(.0006,.047)],24))
+def vira(m,olho):
+    V,N,F=m;return (V,-N,F[:,::-1]) if ((olho-V)*N).sum()<0 else m
+lamp('hlA',(.30,-1,.04),.092,'p408_lowbeam_{}','lowbeam',False,.0075)
+lamp('hlB',(.25,-1,.04),.080,'p408_highbeam_{}','highbeam',False,.0070)
+lamp('hlC',(.62,-.78,.10),.050,'p408_signal_F{}','signal',True,.0102)
+LAMPS['tail']=[float(v) for v in pn.tr([pn.E(430,400)])[0]]
+# filete cromado no degrau da mascara
+def grad2(f,q,e=4e-4):return np.stack([f(q+[e,0])-f(q-[e,0]),f(q+[0,e])-f(q-[0,e])],1)/(2*e)
+_h=lambda q:pn.sdpoly(q,R['head'].P);_q=R['head'].P;_d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(np.concatenate([_q,_q[:1]]),axis=0),axis=1))];_t=np.linspace(0,_d[-1],421)[:-1];_c=np.concatenate([_q,_q[:1]]);w=np.stack([np.interp(_t,_d,_c[:,i]) for i in(0,1)],1)
+w=w+(w.mean(0)-w)*1e-3
+for _ in range(40):g=grad2(_h,w);w=w-g/np.maximum(np.linalg.norm(g,axis=1),1e-6)[:,None]*np.clip(_h(w)+.0150,-.002,.002)[:,None]
+w=w[np.r_[True,np.linalg.norm(np.diff(w,axis=0),axis=1)>2e-4]];p,n=fsurf(np.concatenate([w,w[:2]]));both('p408_headlight_{}','chrome',tube(p-n*.0062,.0013,8,cap=False))
 # placas
 def plate(part,c,n,txt):
     X=np.cross([0,0,1],n);X/=np.linalg.norm(X);w,h=.200,.065;r=.008;t=np.linspace(0,2*pi,33)[:-1]
@@ -365,13 +382,13 @@ for k_ in range(5):t_=(k_+.5)/5;filete('p408_trunklid','taild',pn.E(695+128*t_,4
 # --- interior
 if '--sem-interior' not in arg:exec(compile((ROOT/'tools/p408_src/interior.py').read_text(encoding='utf-8'),'interior.py','exec'),globals())
 # --- cria objetos
-UVS=dict(lente=25.,lente2=25.,taild=25.,tail=25.,box=25.,seta_L=25.,seta_R=25.,black=11.,trim=11.,rubber=4.,alloy_side=6.,red=25.,brake=25.,chmsl=25.,redd=25.,reverse=25.,signal_L=25.,signal_R=25.,drl=25.,plate=1.,soft=13.,leather=11.,perf=11.,satin=8.,headliner=12.,tecido=12.,carpet=5.,mat=5.,belt=20.,chrome=2.,gloss=2.,badge=4.,alloy_dark=6.,caliper=6.,paint=1.) # repeticoes por metro (texturas em integrate)
+UVS=dict(refletor=14.,lowbeam=14.,highbeam=14.,mascara=12.,lente=25.,lente2=25.,taild=25.,tail=25.,box=25.,seta_L=25.,seta_R=25.,black=11.,trim=11.,rubber=4.,alloy_side=6.,red=25.,brake=25.,chmsl=25.,redd=25.,reverse=25.,signal_L=25.,signal_R=25.,drl=25.,plate=1.,soft=13.,leather=11.,perf=11.,satin=8.,headliner=12.,tecido=12.,carpet=5.,mat=5.,belt=20.,chrome=2.,gloss=2.,badge=4.,alloy_dark=6.,caliper=6.,paint=1.) # repeticoes por metro (texturas em integrate)
 def build(name,geo,coll):
     V=np.concatenate([g[1] for g in geo]);N=np.concatenate([g[2] for g in geo]);k=np.cumsum([0]+[len(g[1]) for g in geo[:-1]]);F=np.concatenate([g[3]+o for g,o in zip(geo,k)]);names=list(dict.fromkeys(g[0] for g in geo));mi=np.concatenate([np.full(len(g[3]),names.index(g[0])) for g in geo])
     V=p_=np.round(V,5);ok=np.linalg.norm(np.cross(p_[F[:,1]]-p_[F[:,0]],p_[F[:,2]]-p_[F[:,0]]),axis=1)>4e-8;F=F[ok];mi=mi[ok] # sem lascas
     me=bpy.data.meshes.new(name);me.vertices.add(len(V));me.vertices.foreach_set('co',V.astype(np.float32).ravel());me.loops.add(len(F)*3);me.loops.foreach_set('vertex_index',F.astype(np.int32).ravel());me.polygons.add(len(F));me.polygons.foreach_set('loop_start',np.arange(0,len(F)*3,3,dtype=np.int32))
     for m in names:me.materials.append(mats[m])
-    me.polygons.foreach_set('material_index',mi.astype(np.int32));me.update(calc_edges=True);uv=me.uv_layers.new(name='UVMap');v=V[F.ravel()];a=np.abs(N[F.ravel()]);ax=a.argmax(1);q=np.where((ax==0)[:,None],v[:,[1,2]],np.where((ax==1)[:,None],v[:,[0,2]],v[:,[0,1]]));uv.data.foreach_set('uv',(q*np.repeat(np.array([UVS.get(n,.2) for n in names])[mi],3)[:,None]+.5).astype(np.float32).ravel())
+    me.polygons.foreach_set('material_index',mi.astype(np.int32));me.update(calc_edges=True);uv=me.uv_layers.new(name='UVMap');v=V[F.ravel()];a=np.abs(N[F.ravel()]);ax=a.argmax(1);ax[np.repeat(np.isin(mi,[i for i,n in enumerate(names) if n in('refletor','lowbeam','highbeam','mascara')]),3)]=1;q=np.where((ax==0)[:,None],v[:,[1,2]],np.where((ax==1)[:,None],v[:,[0,2]],v[:,[0,1]]));uv.data.foreach_set('uv',(q*np.repeat(np.array([UVS.get(n,.2) for n in names])[mi],3)[:,None]+.5).astype(np.float32).ravel())
     for i_,n_ in enumerate(names):
         if n_ in('alloy','disc') and name.startswith(('p408_wheel','roda')): # torneado: u=raio, v=angulo
             s_=np.repeat(mi==i_,3);q_=v-np.array([0,0,0]);buf=np.empty(len(v)*2,np.float32);uv.data.foreach_get('uv',buf);buf=buf.reshape(-1,2);buf[s_]=np.column_stack([np.hypot(q_[s_,1],q_[s_,2])*6.,np.arctan2(q_[s_,2],q_[s_,1])*.5]);uv.data.foreach_set('uv',buf.ravel())
@@ -403,7 +420,7 @@ if 'p408_steering_wheel' in info:
     for k_,d_ in DIAL.items():show('p408_needle_small' if d_['r']<.03 else 'p408_needle_big',d_['pos'],CLN,radians(d_['a0']))
 info['p408_wheel'].hide_render=True;info['p408_wheel'].hide_set(True) if '--no-export' in arg else None
 tri={n:len(o.data.polygons) for n,o in info.items()};print('P408',len(tri),'malhas',sum(tri.values()),'triangulos')
-SEMAO=('glass','glassd','glass_damaged','headlight_lens','lens','mirror','nav','lcd','quadro','digit','amber','drl','bulb')
+SEMAO=('refletor','lowbeam','highbeam','glass','glassd','glass_damaged','headlight_lens','lens','mirror','nav','lcd','quadro','digit','amber','drl','bulb')
 def oclusao():
     '''oclusao de ambiente (Cycles, 30 cm) gravada na cor dos vertices das pecas exportadas'''
     scene.render.engine='CYCLES';cy=scene.cycles;cy.samples=64;cy.device='CPU';scene.render.threads_mode='FIXED';scene.render.threads=max(2,(__import__('os').cpu_count() or 4)-2)
