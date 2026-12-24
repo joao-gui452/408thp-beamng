@@ -1,0 +1,3132 @@
+{
+  "p408_paint": {
+    "name": "p408_paint",
+    "mapTo": "p408_paint",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 1,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "colorPaletteMap": "/vehicles/common/nullcolormaskR.color.png",
+        "normalMap": "/vehicles/common/orange_peel_n.normal.png",
+        "normalMapStrength": 0.03,
+        "detailNormalMap": "/vehicles/vivace/p408/p408_flocos.normal.png",
+        "detailNormalMapStrength": 0.12,
+        "detailScale": [
+          7,
+          7
+        ],
+        "roughnessMap": "/vehicles/vivace/p408/p408_verniz_rough.data.png",
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_chrome": {
+    "name": "p408_chrome",
+    "mapTo": "p408_chrome",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.78,
+          0.8,
+          0.82,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 0.11,
+        "pixelSpecular": true,
+        "roughnessMap": "/vehicles/vivace/p408/p408_cromo_rough.data.png",
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_black": {
+    "name": "p408_black",
+    "mapTo": "p408_black",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.024,
+          0.0245,
+          0.026,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.84,
+        "pixelSpecular": true,
+        "normalMap": "/vehicles/vivace/p408/p408_grao.normal.png",
+        "normalMapStrength": 0.9,
+        "roughnessMap": "/vehicles/vivace/p408/p408_grao_rough.data.png",
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_gloss": {
+    "name": "p408_gloss",
+    "mapTo": "p408_gloss",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.006,
+          0.006,
+          0.007,
+          1
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.1,
+        "pixelSpecular": true,
+        "roughnessMap": "/vehicles/vivace/p408/p408_cromo_rough.data.png",
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_vao": {
+    "name": "p408_vao",
+    "mapTo": "p408_vao",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.002,
+          0.002,
+          0.002,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 1.0,
+        "pixelSpecular": true,
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_rubber": {
+    "name": "p408_rubber",
+    "mapTo": "p408_rubber",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.018,
+          0.018,
+          0.0185,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.8999999999999999,
+        "pixelSpecular": true,
+        "normalMap": "/vehicles/vivace/p408/p408_grao.normal.png",
+        "normalMapStrength": 0.6,
+        "roughnessMap": "/vehicles/vivace/p408/p408_borracha_rough.data.png",
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_trim": {
+    "name": "p408_trim",
+    "mapTo": "p408_trim",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.035,
+          0.036,
+          0.04,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 1.0,
+        "pixelSpecular": true,
+        "normalMap": "/vehicles/vivace/p408/p408_grao.normal.png",
+        "normalMapStrength": 0.9,
+        "roughnessMap": "/vehicles/vivace/p408/p408_grao_rough.data.png",
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_glass": {
+    "name": "p408_glass",
+    "mapTo": "p408_glass",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.03,
+          0.045,
+          0.045,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.0,
+        "pixelSpecular": true,
+        "opacityMap": "/vehicles/vivace/p408/p408_glass_opacity.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5,
+    "translucent": true,
+    "translucentBlendOp": "PreMulAlpha",
+    "translucentRecvShadows": true,
+    "castShadows": false,
+    "alphaRef": 0
+  },
+  "p408_glassd": {
+    "name": "p408_glassd",
+    "mapTo": "p408_glassd",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.008,
+          0.01,
+          0.012,
+          1
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.05,
+        "pixelSpecular": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_glass_damaged": {
+    "name": "p408_glass_damaged",
+    "mapTo": "p408_glass_damaged",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.03,
+          0.045,
+          0.045,
+          1
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.7,
+        "pixelSpecular": true,
+        "opacityMap": "/vehicles/vivace/p408/p408_glass_opacity.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5,
+    "translucent": true,
+    "translucentBlendOp": "PreMulAlpha",
+    "translucentRecvShadows": true,
+    "castShadows": false,
+    "alphaRef": 0
+  },
+  "p408_headlight_lens": {
+    "name": "p408_headlight_lens",
+    "mapTo": "p408_headlight_lens",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.1,
+          0.11,
+          0.12,
+          0.08
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.02,
+        "pixelSpecular": true,
+        "opacityMap": "/vehicles/vivace/p408/p408_lens_opacity.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5,
+    "translucent": true,
+    "translucentBlendOp": "PreMulAlpha",
+    "translucentRecvShadows": true,
+    "castShadows": false,
+    "alphaRef": 0
+  },
+  "p408_reflector": {
+    "name": "p408_reflector",
+    "mapTo": "p408_reflector",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.16,
+          0.165,
+          0.175,
+          1
+        ],
+        "metallicFactor": 0.8,
+        "roughnessFactor": 0.3,
+        "pixelSpecular": true,
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_bulb": {
+    "name": "p408_bulb",
+    "mapTo": "p408_bulb",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.9,
+          0.93,
+          0.96,
+          1
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.05,
+        "pixelSpecular": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_red": {
+    "name": "p408_red",
+    "mapTo": "p408_red",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.34,
+          0.003,
+          0.006,
+          1
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.45,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0,
+        "clearCoatFactor": 0,
+        "clearCoatRoughnessFactor": 0.03
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_redd": {
+    "name": "p408_redd",
+    "mapTo": "p408_redd",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.035,
+          0.001,
+          0.002,
+          1
+        ],
+        "metallicFactor": 0.2,
+        "roughnessFactor": 0.12,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_lowbeam": {
+    "name": "p408_lowbeam",
+    "mapTo": "p408_lowbeam",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.3,
+          0.33,
+          0.36,
+          1
+        ],
+        "metallicFactor": 0.25,
+        "roughnessFactor": 0.03,
+        "pixelSpecular": true,
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_highbeam": {
+    "name": "p408_highbeam",
+    "mapTo": "p408_highbeam",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.72,
+          0.74,
+          0.76,
+          1
+        ],
+        "metallicFactor": 0.95,
+        "roughnessFactor": 0.14,
+        "pixelSpecular": true,
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_drl": {
+    "name": "p408_drl",
+    "mapTo": "p408_drl",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.92,
+          0.95,
+          1.0,
+          1
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.15,
+        "pixelSpecular": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_fog": {
+    "name": "p408_fog",
+    "mapTo": "p408_fog",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.62,
+          0.64,
+          0.66,
+          1
+        ],
+        "metallicFactor": 0.92,
+        "roughnessFactor": 0.16,
+        "pixelSpecular": true,
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_chmsl": {
+    "name": "p408_chmsl",
+    "mapTo": "p408_chmsl",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.42,
+          0.004,
+          0.008,
+          1
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.07,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_brake": {
+    "name": "p408_brake",
+    "mapTo": "p408_brake",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.42,
+          0.004,
+          0.008,
+          1
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.07,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_reverse": {
+    "name": "p408_reverse",
+    "mapTo": "p408_reverse",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.5,
+          0.52,
+          0.54,
+          1
+        ],
+        "metallicFactor": 0.3,
+        "roughnessFactor": 0.12,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_lente": {
+    "name": "p408_lente",
+    "mapTo": "p408_lente",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.2,
+          0.002,
+          0.004,
+          1
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.06,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_lente2": {
+    "name": "p408_lente2",
+    "mapTo": "p408_lente2",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.3,
+          0.003,
+          0.006,
+          1
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.07,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_taild": {
+    "name": "p408_taild",
+    "mapTo": "p408_taild",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.4,
+          0.006,
+          0.008,
+          1
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.1,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_tail": {
+    "name": "p408_tail",
+    "mapTo": "p408_tail",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.6,
+          0.012,
+          0.012,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.16,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_box": {
+    "name": "p408_box",
+    "mapTo": "p408_box",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.022,
+          0.003,
+          0.003,
+          1
+        ],
+        "metallicFactor": 0.3,
+        "roughnessFactor": 0.1,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_seta_L": {
+    "name": "p408_seta_L",
+    "mapTo": "p408_seta_L",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.045,
+          0.03,
+          0.018,
+          1
+        ],
+        "metallicFactor": 0.4,
+        "roughnessFactor": 0.1,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_seta_R": {
+    "name": "p408_seta_R",
+    "mapTo": "p408_seta_R",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.045,
+          0.03,
+          0.018,
+          1
+        ],
+        "metallicFactor": 0.4,
+        "roughnessFactor": 0.1,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_signal_L": {
+    "name": "p408_signal_L",
+    "mapTo": "p408_signal_L",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.9,
+          0.36,
+          0.02,
+          1
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.15,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_signal_R": {
+    "name": "p408_signal_R",
+    "mapTo": "p408_signal_R",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.9,
+          0.36,
+          0.02,
+          1
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.15,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_mirror": {
+    "name": "p408_mirror",
+    "mapTo": "p408_mirror",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.8,
+          0.82,
+          0.84,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 0.02,
+        "pixelSpecular": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_plate": {
+    "name": "p408_plate",
+    "mapTo": "p408_plate",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.55,
+          0.56,
+          0.57,
+          1
+        ],
+        "metallicFactor": 0.2,
+        "roughnessFactor": 0.45,
+        "pixelSpecular": true,
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_plate_text": {
+    "name": "p408_plate_text",
+    "mapTo": "p408_plate_text",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.015,
+          0.015,
+          0.015,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.6,
+        "pixelSpecular": true,
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_alloy": {
+    "name": "p408_alloy",
+    "mapTo": "p408_alloy",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.86,
+          0.87,
+          0.88,
+          1
+        ],
+        "metallicFactor": 0.9,
+        "roughnessFactor": 0.42,
+        "pixelSpecular": true,
+        "normalMap": "/vehicles/vivace/p408/p408_torneado.normal.png",
+        "normalMapStrength": 0.5,
+        "roughnessMap": "/vehicles/vivace/p408/p408_torneado_rough.data.png",
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_alloy_side": {
+    "name": "p408_alloy_side",
+    "mapTo": "p408_alloy_side",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.24,
+          0.245,
+          0.255,
+          1
+        ],
+        "metallicFactor": 0.7,
+        "roughnessFactor": 0.62,
+        "pixelSpecular": true,
+        "normalMap": "/vehicles/vivace/p408/p408_fundido.normal.png",
+        "normalMapStrength": 0.45,
+        "roughnessMap": "/vehicles/vivace/p408/p408_fundido_rough.data.png",
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_disc": {
+    "name": "p408_disc",
+    "mapTo": "p408_disc",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.42,
+          0.41,
+          0.4,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 0.5,
+        "pixelSpecular": true,
+        "normalMap": "/vehicles/vivace/p408/p408_torneado.normal.png",
+        "normalMapStrength": 0.7,
+        "roughnessMap": "/vehicles/vivace/p408/p408_torneado_rough.data.png",
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_capa": {
+    "name": "p408_capa",
+    "mapTo": "p408_capa",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.085,
+          0.087,
+          0.09,
+          1
+        ],
+        "metallicFactor": 0.6,
+        "roughnessFactor": 0.35,
+        "pixelSpecular": true,
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_badge": {
+    "name": "p408_badge",
+    "mapTo": "p408_badge",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.8,
+          0.81,
+          0.83,
+          1
+        ],
+        "metallicFactor": 0.85,
+        "roughnessFactor": 0.24,
+        "pixelSpecular": true,
+        "roughnessMap": "/vehicles/vivace/p408/p408_cromo_rough.data.png",
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_caliper": {
+    "name": "p408_caliper",
+    "mapTo": "p408_caliper",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.1,
+          0.1,
+          0.1,
+          1
+        ],
+        "metallicFactor": 0.5,
+        "roughnessFactor": 0.85,
+        "pixelSpecular": true,
+        "normalMap": "/vehicles/vivace/p408/p408_fundido.normal.png",
+        "normalMapStrength": 0.8,
+        "roughnessMap": "/vehicles/vivace/p408/p408_fundido_rough.data.png",
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_alloy_dark": {
+    "name": "p408_alloy_dark",
+    "mapTo": "p408_alloy_dark",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.1,
+          0.1,
+          0.11,
+          1
+        ],
+        "metallicFactor": 0.7,
+        "roughnessFactor": 0.6,
+        "pixelSpecular": true,
+        "normalMap": "/vehicles/vivace/p408/p408_fundido.normal.png",
+        "normalMapStrength": 0.45,
+        "roughnessMap": "/vehicles/vivace/p408/p408_fundido_rough.data.png",
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_soft": {
+    "name": "p408_soft",
+    "mapTo": "p408_soft",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.105,
+          0.108,
+          0.115,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.84,
+        "pixelSpecular": true,
+        "normalMap": "/vehicles/vivace/p408/p408_macio.normal.png",
+        "normalMapStrength": 0.45,
+        "roughnessMap": "/vehicles/vivace/p408/p408_macio_rough.data.png",
+        "baseColorMap": "/vehicles/vivace/p408/p408_macio.color.png",
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_leather": {
+    "name": "p408_leather",
+    "mapTo": "p408_leather",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.1,
+          0.102,
+          0.107,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.82,
+        "pixelSpecular": true,
+        "normalMap": "/vehicles/vivace/p408/p408_couro.normal.png",
+        "normalMapStrength": 0.55,
+        "roughnessMap": "/vehicles/vivace/p408/p408_couro_rough.data.png",
+        "baseColorMap": "/vehicles/vivace/p408/p408_couro.color.png",
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_perf": {
+    "name": "p408_perf",
+    "mapTo": "p408_perf",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.105,
+          0.107,
+          0.112,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.84,
+        "pixelSpecular": true,
+        "normalMap": "/vehicles/vivace/p408/p408_perf.normal.png",
+        "normalMapStrength": 0.9,
+        "roughnessMap": "/vehicles/vivace/p408/p408_perf_rough.data.png",
+        "baseColorMap": "/vehicles/vivace/p408/p408_perf.color.png",
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_stitch": {
+    "name": "p408_stitch",
+    "mapTo": "p408_stitch",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.42,
+          0.42,
+          0.41,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.8,
+        "pixelSpecular": true,
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_satin": {
+    "name": "p408_satin",
+    "mapTo": "p408_satin",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.62,
+          0.63,
+          0.65,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 0.5,
+        "pixelSpecular": true,
+        "normalMap": "/vehicles/vivace/p408/p408_escovado.normal.png",
+        "normalMapStrength": 0.6,
+        "roughnessMap": "/vehicles/vivace/p408/p408_escovado_rough.data.png",
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_headliner": {
+    "name": "p408_headliner",
+    "mapTo": "p408_headliner",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.66,
+          0.65,
+          0.62,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.95,
+        "pixelSpecular": true,
+        "normalMap": "/vehicles/vivace/p408/p408_malha.normal.png",
+        "normalMapStrength": 0.6,
+        "baseColorMap": "/vehicles/vivace/p408/p408_malha.color.png",
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_tecido": {
+    "name": "p408_tecido",
+    "mapTo": "p408_tecido",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.085,
+          0.085,
+          0.09,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.95,
+        "pixelSpecular": true,
+        "normalMap": "/vehicles/vivace/p408/p408_carpete.normal.png",
+        "normalMapStrength": 0.6,
+        "baseColorMap": "/vehicles/vivace/p408/p408_carpete.color.png",
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_carpet": {
+    "name": "p408_carpet",
+    "mapTo": "p408_carpet",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.062,
+          0.062,
+          0.065,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 1.0,
+        "pixelSpecular": true,
+        "normalMap": "/vehicles/vivace/p408/p408_carpete.normal.png",
+        "normalMapStrength": 1.0,
+        "baseColorMap": "/vehicles/vivace/p408/p408_carpete.color.png",
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_mat": {
+    "name": "p408_mat",
+    "mapTo": "p408_mat",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.055,
+          0.055,
+          0.058,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 1.0,
+        "pixelSpecular": true,
+        "normalMap": "/vehicles/vivace/p408/p408_carpete.normal.png",
+        "normalMapStrength": 0.8,
+        "baseColorMap": "/vehicles/vivace/p408/p408_carpete.color.png",
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_belt": {
+    "name": "p408_belt",
+    "mapTo": "p408_belt",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.018,
+          0.018,
+          0.019,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.55,
+        "pixelSpecular": true,
+        "normalMap": "/vehicles/vivace/p408/p408_cinto.normal.png",
+        "normalMapStrength": 0.8,
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_dial": {
+    "name": "p408_dial",
+    "mapTo": "p408_dial",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.8,
+          0.8,
+          0.79,
+          1
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.55,
+        "pixelSpecular": true,
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_dialb": {
+    "name": "p408_dialb",
+    "mapTo": "p408_dialb",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.006,
+          0.005,
+          0.005,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.12,
+        "pixelSpecular": true,
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_ink": {
+    "name": "p408_ink",
+    "mapTo": "p408_ink",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.01,
+          0.01,
+          0.012,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5,
+        "pixelSpecular": true,
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_red_n": {
+    "name": "p408_red_n",
+    "mapTo": "p408_red_n",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.55,
+          0.01,
+          0.008,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5,
+        "pixelSpecular": true,
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_needle": {
+    "name": "p408_needle",
+    "mapTo": "p408_needle",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.75,
+          0.03,
+          0.01,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.35,
+        "pixelSpecular": true,
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_print": {
+    "name": "p408_print",
+    "mapTo": "p408_print",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.62,
+          0.63,
+          0.64,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5,
+        "pixelSpecular": true,
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_digit": {
+    "name": "p408_digit",
+    "mapTo": "p408_digit",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1.0,
+          0.05,
+          0.015,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.4,
+        "pixelSpecular": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_amber": {
+    "name": "p408_amber",
+    "mapTo": "p408_amber",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1.0,
+          0.42,
+          0.02,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.4,
+        "pixelSpecular": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_redbtn": {
+    "name": "p408_redbtn",
+    "mapTo": "p408_redbtn",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.5,
+          0.02,
+          0.012,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.38,
+        "pixelSpecular": true,
+        "vertColor": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_quadro": {
+    "name": "p408_quadro",
+    "mapTo": "p408_quadro",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.03,
+          0.045,
+          0.045,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.0,
+        "pixelSpecular": true,
+        "opacityMap": "/vehicles/vivace/p408/p408_glass_opacity.data.png",
+        "opacityFactor": 0
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5,
+    "translucent": true,
+    "translucentBlendOp": "PreMulAlpha",
+    "translucentRecvShadows": true,
+    "castShadows": false,
+    "alphaRef": 0
+  },
+  "p408_lcd": {
+    "name": "p408_lcd",
+    "mapTo": "p408_lcd",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.05,
+          0.006,
+          0.004,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.12,
+        "pixelSpecular": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_nav": {
+    "name": "p408_nav",
+    "mapTo": "p408_nav",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.05,
+          0.09,
+          0.13,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.1,
+        "pixelSpecular": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_quadro_on": {
+    "name": "p408_quadro_on",
+    "mapTo": "p408_quadro_on",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.03,
+          0.03,
+          0.03,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.12,
+        "pixelSpecular": true,
+        "emissive": true,
+        "emissiveFactor": [
+          1,
+          1,
+          1
+        ],
+        "emissiveIntensityNits": 1900,
+        "emissiveMap": "@p408_gauges_screen"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_quadro_noite": {
+    "name": "p408_quadro_noite",
+    "mapTo": "p408_quadro_noite",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.03,
+          0.03,
+          0.03,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.12,
+        "pixelSpecular": true,
+        "emissive": true,
+        "emissiveFactor": [
+          1,
+          1,
+          1
+        ],
+        "emissiveIntensityNits": 330,
+        "emissiveMap": "@p408_gauges_screen"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_nav_on": {
+    "name": "p408_nav_on",
+    "mapTo": "p408_nav_on",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.05,
+          0.09,
+          0.13,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.1,
+        "pixelSpecular": true,
+        "emissive": true,
+        "emissiveFactor": [
+          1,
+          1,
+          1
+        ],
+        "emissiveIntensityNits": 420,
+        "emissiveMap": "@vivace_gps_screen"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_digit_on": {
+    "name": "p408_digit_on",
+    "mapTo": "p408_digit_on",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1.0,
+          0.05,
+          0.015,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.4,
+        "pixelSpecular": true,
+        "emissive": true,
+        "emissiveFactor": [
+          1,
+          0.05,
+          0.012
+        ],
+        "emissiveIntensityNits": 700,
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_amber_on": {
+    "name": "p408_amber_on",
+    "mapTo": "p408_amber_on",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1.0,
+          0.42,
+          0.02,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.4,
+        "pixelSpecular": true,
+        "emissive": true,
+        "emissiveFactor": [
+          1,
+          0.4,
+          0.02
+        ],
+        "emissiveIntensityNits": 500,
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_dial_on": {
+    "name": "p408_dial_on",
+    "mapTo": "p408_dial_on",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.8,
+          0.8,
+          0.79,
+          1
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.55,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "emissive": true,
+        "emissiveFactor": [
+          1,
+          0.96,
+          0.9
+        ],
+        "emissiveIntensityNits": 22,
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_needle_on": {
+    "name": "p408_needle_on",
+    "mapTo": "p408_needle_on",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.75,
+          0.03,
+          0.01,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.35,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "emissive": true,
+        "emissiveFactor": [
+          1,
+          0.06,
+          0.015
+        ],
+        "emissiveIntensityNits": 420,
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_print_on": {
+    "name": "p408_print_on",
+    "mapTo": "p408_print_on",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.62,
+          0.63,
+          0.64,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "emissive": true,
+        "emissiveFactor": [
+          1,
+          0.55,
+          0.35
+        ],
+        "emissiveIntensityNits": 30,
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_lowbeam_on": {
+    "name": "p408_lowbeam_on",
+    "mapTo": "p408_lowbeam_on",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.3,
+          0.33,
+          0.36,
+          1
+        ],
+        "metallicFactor": 0.25,
+        "roughnessFactor": 0.03,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "emissiveFactor": [
+          0.3,
+          0.33,
+          0.36
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 1500
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_lowbeam_on_intense": {
+    "name": "p408_lowbeam_on_intense",
+    "mapTo": "p408_lowbeam_on_intense",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.3,
+          0.33,
+          0.36,
+          1
+        ],
+        "metallicFactor": 0.25,
+        "roughnessFactor": 0.03,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "emissiveFactor": [
+          0.3,
+          0.33,
+          0.36
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 9000
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_highbeam_on": {
+    "name": "p408_highbeam_on",
+    "mapTo": "p408_highbeam_on",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.72,
+          0.74,
+          0.76,
+          1
+        ],
+        "metallicFactor": 0.95,
+        "roughnessFactor": 0.14,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "emissiveFactor": [
+          0.72,
+          0.74,
+          0.76
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 1500
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_highbeam_on_intense": {
+    "name": "p408_highbeam_on_intense",
+    "mapTo": "p408_highbeam_on_intense",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.72,
+          0.74,
+          0.76,
+          1
+        ],
+        "metallicFactor": 0.95,
+        "roughnessFactor": 0.14,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "emissiveFactor": [
+          0.72,
+          0.74,
+          0.76
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 9000
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_drl_on": {
+    "name": "p408_drl_on",
+    "mapTo": "p408_drl_on",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.92,
+          0.95,
+          1.0,
+          1
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.15,
+        "pixelSpecular": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          0.92,
+          0.95,
+          1.0
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 1500
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_drl_on_intense": {
+    "name": "p408_drl_on_intense",
+    "mapTo": "p408_drl_on_intense",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.92,
+          0.95,
+          1.0,
+          1
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.15,
+        "pixelSpecular": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          0.92,
+          0.95,
+          1.0
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 9000
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_brake_on": {
+    "name": "p408_brake_on",
+    "mapTo": "p408_brake_on",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.42,
+          0.004,
+          0.008,
+          1
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.07,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          0.42,
+          0.004,
+          0.008
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 1500
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_brake_on_intense": {
+    "name": "p408_brake_on_intense",
+    "mapTo": "p408_brake_on_intense",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.42,
+          0.004,
+          0.008,
+          1
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.07,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          0.42,
+          0.004,
+          0.008
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 9000
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_tail_on": {
+    "name": "p408_tail_on",
+    "mapTo": "p408_tail_on",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.6,
+          0.012,
+          0.012,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.16,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          1,
+          0.012,
+          0.006
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 2600
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_tail_on_intense": {
+    "name": "p408_tail_on_intense",
+    "mapTo": "p408_tail_on_intense",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.6,
+          0.012,
+          0.012,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.16,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          1,
+          0.012,
+          0.006
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 9000
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_taild_on": {
+    "name": "p408_taild_on",
+    "mapTo": "p408_taild_on",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.4,
+          0.006,
+          0.008,
+          1
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.1,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          1,
+          0.012,
+          0.006
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 1000
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_taild_on_intense": {
+    "name": "p408_taild_on_intense",
+    "mapTo": "p408_taild_on_intense",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.4,
+          0.006,
+          0.008,
+          1
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.1,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          1,
+          0.012,
+          0.006
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 3800
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_lente_on": {
+    "name": "p408_lente_on",
+    "mapTo": "p408_lente_on",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.2,
+          0.002,
+          0.004,
+          1
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.06,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          1,
+          0.012,
+          0.006
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 60
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_lente_on_intense": {
+    "name": "p408_lente_on_intense",
+    "mapTo": "p408_lente_on_intense",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.2,
+          0.002,
+          0.004,
+          1
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.06,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          1,
+          0.012,
+          0.006
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 260
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_lente2_on": {
+    "name": "p408_lente2_on",
+    "mapTo": "p408_lente2_on",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.3,
+          0.003,
+          0.006,
+          1
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.07,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          1,
+          0.012,
+          0.006
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 260
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_lente2_on_intense": {
+    "name": "p408_lente2_on_intense",
+    "mapTo": "p408_lente2_on_intense",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.3,
+          0.003,
+          0.006,
+          1
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.07,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          1,
+          0.012,
+          0.006
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 1100
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_seta_L_on": {
+    "name": "p408_seta_L_on",
+    "mapTo": "p408_seta_L_on",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.045,
+          0.03,
+          0.018,
+          1
+        ],
+        "metallicFactor": 0.4,
+        "roughnessFactor": 0.1,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          1,
+          0.36,
+          0.02
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 1500
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_seta_L_on_intense": {
+    "name": "p408_seta_L_on_intense",
+    "mapTo": "p408_seta_L_on_intense",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.045,
+          0.03,
+          0.018,
+          1
+        ],
+        "metallicFactor": 0.4,
+        "roughnessFactor": 0.1,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          1,
+          0.36,
+          0.02
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 9000
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_seta_R_on": {
+    "name": "p408_seta_R_on",
+    "mapTo": "p408_seta_R_on",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.045,
+          0.03,
+          0.018,
+          1
+        ],
+        "metallicFactor": 0.4,
+        "roughnessFactor": 0.1,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          1,
+          0.36,
+          0.02
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 1500
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_seta_R_on_intense": {
+    "name": "p408_seta_R_on_intense",
+    "mapTo": "p408_seta_R_on_intense",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.045,
+          0.03,
+          0.018,
+          1
+        ],
+        "metallicFactor": 0.4,
+        "roughnessFactor": 0.1,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          1,
+          0.36,
+          0.02
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 9000
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_chmsl_on": {
+    "name": "p408_chmsl_on",
+    "mapTo": "p408_chmsl_on",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.42,
+          0.004,
+          0.008,
+          1
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.07,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          0.42,
+          0.004,
+          0.008
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 1500
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_chmsl_on_intense": {
+    "name": "p408_chmsl_on_intense",
+    "mapTo": "p408_chmsl_on_intense",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.42,
+          0.004,
+          0.008,
+          1
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.07,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          0.42,
+          0.004,
+          0.008
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 9000
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_fog_on": {
+    "name": "p408_fog_on",
+    "mapTo": "p408_fog_on",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.62,
+          0.64,
+          0.66,
+          1
+        ],
+        "metallicFactor": 0.92,
+        "roughnessFactor": 0.16,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "emissiveFactor": [
+          0.62,
+          0.64,
+          0.66
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 1500
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_fog_on_intense": {
+    "name": "p408_fog_on_intense",
+    "mapTo": "p408_fog_on_intense",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.62,
+          0.64,
+          0.66,
+          1
+        ],
+        "metallicFactor": 0.92,
+        "roughnessFactor": 0.16,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "emissiveFactor": [
+          0.62,
+          0.64,
+          0.66
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 9000
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_reverse_on": {
+    "name": "p408_reverse_on",
+    "mapTo": "p408_reverse_on",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.5,
+          0.52,
+          0.54,
+          1
+        ],
+        "metallicFactor": 0.3,
+        "roughnessFactor": 0.12,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          0.5,
+          0.52,
+          0.54
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 1500
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_reverse_on_intense": {
+    "name": "p408_reverse_on_intense",
+    "mapTo": "p408_reverse_on_intense",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.5,
+          0.52,
+          0.54,
+          1
+        ],
+        "metallicFactor": 0.3,
+        "roughnessFactor": 0.12,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          0.5,
+          0.52,
+          0.54
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 9000
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_signal_L_on": {
+    "name": "p408_signal_L_on",
+    "mapTo": "p408_signal_L_on",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.9,
+          0.36,
+          0.02,
+          1
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.15,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          0.9,
+          0.36,
+          0.02
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 1500
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_signal_L_on_intense": {
+    "name": "p408_signal_L_on_intense",
+    "mapTo": "p408_signal_L_on_intense",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.9,
+          0.36,
+          0.02,
+          1
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.15,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          0.9,
+          0.36,
+          0.02
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 9000
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_signal_R_on": {
+    "name": "p408_signal_R_on",
+    "mapTo": "p408_signal_R_on",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.9,
+          0.36,
+          0.02,
+          1
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.15,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          0.9,
+          0.36,
+          0.02
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 1500
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "p408_signal_R_on_intense": {
+    "name": "p408_signal_R_on_intense",
+    "mapTo": "p408_signal_R_on_intense",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.9,
+          0.36,
+          0.02,
+          1
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.15,
+        "pixelSpecular": true,
+        "vertColor": true,
+        "normalMap": "/vehicles/vivace/p408/p408_lente.normal.png",
+        "normalMapStrength": 0.5,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03,
+        "emissiveFactor": [
+          0.9,
+          0.36,
+          0.02
+        ],
+        "emissiveMap": "/vehicles/vivace/p408/p408_white.color.png",
+        "emissiveIntensityNits": 9000
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "objects": 70,
+  "geometries": 70,
+  "triangles": 1022487,
+  "zero_area_triangles": 0,
+  "degenerate_parts": {},
+  "materials": 101,
+  "assemblies": {
+    "p408_2016_griffe_AT6": {
+      "active_local_parts": 80,
+      "exterior_meshes": 70,
+      "donor_nodes": 567,
+      "common_dependencies": [
+        "brakepad_F_premium",
+        "brakepad_R_premium",
+        "ledPositionLightbar_2W",
+        "led_headlight_white_25W",
+        "led_headlight_white_30W",
+        "led_modern_amber_3W",
+        "led_modern_amber_5W",
+        "led_modern_red_5W",
+        "led_modern_white_1W",
+        "occupant_generic",
+        "soundscape_horn_122",
+        "tire_F_215_45_17_sport",
+        "tire_R_215_45_17_sport"
+      ]
+    },
+    "p408_2016_griffe_AT6_5pessoas": {
+      "active_local_parts": 81,
+      "exterior_meshes": 70,
+      "donor_nodes": 592,
+      "common_dependencies": [
+        "brakepad_F_premium",
+        "brakepad_R_premium",
+        "ledPositionLightbar_2W",
+        "led_headlight_white_25W",
+        "led_headlight_white_30W",
+        "led_modern_amber_3W",
+        "led_modern_amber_5W",
+        "led_modern_red_5W",
+        "led_modern_white_1W",
+        "occupant_generic",
+        "soundscape_horn_122",
+        "tire_F_215_45_17_sport",
+        "tire_R_215_45_17_sport"
+      ]
+    },
+    "p408_2016_MT6": {
+      "active_local_parts": 81,
+      "exterior_meshes": 70,
+      "donor_nodes": 566,
+      "common_dependencies": [
+        "brakepad_F_premium",
+        "brakepad_R_premium",
+        "ledPositionLightbar_2W",
+        "led_headlight_white_25W",
+        "led_headlight_white_30W",
+        "led_modern_amber_3W",
+        "led_modern_amber_5W",
+        "led_modern_red_5W",
+        "led_modern_white_1W",
+        "occupant_generic",
+        "soundscape_horn_122",
+        "tire_F_215_45_17_sport",
+        "tire_R_215_45_17_sport"
+      ]
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "in_game_tested": false,
+  "scope": "Static asset/slot validation and Blender render QA; not a physics or game runtime test."
+}

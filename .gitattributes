@@ -1,2 +1,12 @@
-# Auto detect text files and perform LF normalization
+# Texto com fim de linha normalizado
 * text=auto
+
+# Binários grandes no Git LFS (o GitHub recusa arquivos acima de 100 MB fora dele)
+*.dae   filter=lfs diff=lfs merge=lfs -text
+*.blend filter=lfs diff=lfs merge=lfs -text
+
+*.png binary
+*.pdf binary
+
+# Cada tarefa acrescenta a própria seção no fim: junta sem conflito
+LEIA-ME_408.md merge=union

@@ -1,0 +1,695 @@
+{
+ "p408_paint": {
+  "color": [
+   0.5,
+   0.52,
+   0.54,
+   1
+  ],
+  "metal": 0.82,
+  "rough": 0.3,
+  "emission": 0
+ },
+ "p408_chrome": {
+  "color": [
+   0.78,
+   0.8,
+   0.82,
+   1
+  ],
+  "metal": 1,
+  "rough": 0.09,
+  "emission": 0
+ },
+ "p408_black": {
+  "color": [
+   0.024,
+   0.0245,
+   0.026,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.48,
+  "emission": 0
+ },
+ "p408_gloss": {
+  "color": [
+   0.006,
+   0.006,
+   0.007,
+   1
+  ],
+  "metal": 0.1,
+  "rough": 0.12,
+  "emission": 0
+ },
+ "p408_vao": {
+  "color": [
+   0.002,
+   0.002,
+   0.002,
+   1
+  ],
+  "metal": 0,
+  "rough": 1.0,
+  "emission": 0
+ },
+ "p408_rubber": {
+  "color": [
+   0.018,
+   0.018,
+   0.0185,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.72,
+  "emission": 0
+ },
+ "p408_trim": {
+  "color": [
+   0.035,
+   0.036,
+   0.04,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.8,
+  "emission": 0
+ },
+ "p408_glass": {
+  "color": [
+   0.008,
+   0.012,
+   0.012,
+   0.7
+  ],
+  "metal": 0,
+  "rough": 0.0,
+  "emission": 0
+ },
+ "p408_glassd": {
+  "color": [
+   0.008,
+   0.01,
+   0.012,
+   1
+  ],
+  "metal": 0.1,
+  "rough": 0.05,
+  "emission": 0
+ },
+ "p408_glass_damaged": {
+  "color": [
+   0.2,
+   0.23,
+   0.25,
+   0.8
+  ],
+  "metal": 0.05,
+  "rough": 0.7,
+  "emission": 0
+ },
+ "p408_headlight_lens": {
+  "color": [
+   0.1,
+   0.11,
+   0.12,
+   0.08
+  ],
+  "metal": 0,
+  "rough": 0.02,
+  "emission": 0
+ },
+ "p408_reflector": {
+  "color": [
+   0.16,
+   0.165,
+   0.175,
+   1
+  ],
+  "metal": 0.8,
+  "rough": 0.3,
+  "emission": 0
+ },
+ "p408_bulb": {
+  "color": [
+   0.9,
+   0.93,
+   0.96,
+   1
+  ],
+  "metal": 0.1,
+  "rough": 0.05,
+  "emission": 0
+ },
+ "p408_red": {
+  "color": [
+   0.34,
+   0.003,
+   0.006,
+   1
+  ],
+  "metal": 0.1,
+  "rough": 0.05,
+  "emission": 0
+ },
+ "p408_redd": {
+  "color": [
+   0.035,
+   0.001,
+   0.002,
+   1
+  ],
+  "metal": 0.2,
+  "rough": 0.12,
+  "emission": 0
+ },
+ "p408_lowbeam": {
+  "color": [
+   0.3,
+   0.33,
+   0.36,
+   1
+  ],
+  "metal": 0.25,
+  "rough": 0.03,
+  "emission": 0
+ },
+ "p408_highbeam": {
+  "color": [
+   0.72,
+   0.74,
+   0.76,
+   1
+  ],
+  "metal": 0.95,
+  "rough": 0.14,
+  "emission": 0
+ },
+ "p408_drl": {
+  "color": [
+   0.92,
+   0.95,
+   1.0,
+   1
+  ],
+  "metal": 0.1,
+  "rough": 0.15,
+  "emission": 0.6
+ },
+ "p408_fog": {
+  "color": [
+   0.62,
+   0.64,
+   0.66,
+   1
+  ],
+  "metal": 0.92,
+  "rough": 0.16,
+  "emission": 0
+ },
+ "p408_chmsl": {
+  "color": [
+   0.42,
+   0.004,
+   0.008,
+   1
+  ],
+  "metal": 0.05,
+  "rough": 0.07,
+  "emission": 0
+ },
+ "p408_brake": {
+  "color": [
+   0.42,
+   0.004,
+   0.008,
+   1
+  ],
+  "metal": 0.05,
+  "rough": 0.07,
+  "emission": 0.05
+ },
+ "p408_reverse": {
+  "color": [
+   0.5,
+   0.52,
+   0.54,
+   1
+  ],
+  "metal": 0.3,
+  "rough": 0.12,
+  "emission": 0
+ },
+ "p408_lente": {
+  "color": [
+   0.2,
+   0.002,
+   0.004,
+   1
+  ],
+  "metal": 0.05,
+  "rough": 0.06,
+  "emission": 0
+ },
+ "p408_lente2": {
+  "color": [
+   0.3,
+   0.003,
+   0.006,
+   1
+  ],
+  "metal": 0.05,
+  "rough": 0.07,
+  "emission": 0
+ },
+ "p408_taild": {
+  "color": [
+   0.4,
+   0.006,
+   0.008,
+   1
+  ],
+  "metal": 0.05,
+  "rough": 0.1,
+  "emission": 0.6
+ },
+ "p408_tail": {
+  "color": [
+   0.6,
+   0.012,
+   0.012,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.16,
+  "emission": 1.6
+ },
+ "p408_box": {
+  "color": [
+   0.022,
+   0.003,
+   0.003,
+   1
+  ],
+  "metal": 0.3,
+  "rough": 0.1,
+  "emission": 0
+ },
+ "p408_seta_L": {
+  "color": [
+   0.045,
+   0.03,
+   0.018,
+   1
+  ],
+  "metal": 0.4,
+  "rough": 0.1,
+  "emission": 0
+ },
+ "p408_seta_R": {
+  "color": [
+   0.045,
+   0.03,
+   0.018,
+   1
+  ],
+  "metal": 0.4,
+  "rough": 0.1,
+  "emission": 0
+ },
+ "p408_signal_L": {
+  "color": [
+   0.9,
+   0.36,
+   0.02,
+   1
+  ],
+  "metal": 0.1,
+  "rough": 0.15,
+  "emission": 0
+ },
+ "p408_signal_R": {
+  "color": [
+   0.9,
+   0.36,
+   0.02,
+   1
+  ],
+  "metal": 0.1,
+  "rough": 0.15,
+  "emission": 0
+ },
+ "p408_mirror": {
+  "color": [
+   0.8,
+   0.82,
+   0.84,
+   1
+  ],
+  "metal": 1,
+  "rough": 0.02,
+  "emission": 0
+ },
+ "p408_plate": {
+  "color": [
+   0.55,
+   0.56,
+   0.57,
+   1
+  ],
+  "metal": 0.2,
+  "rough": 0.45,
+  "emission": 0
+ },
+ "p408_plate_text": {
+  "color": [
+   0.015,
+   0.015,
+   0.015,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.6,
+  "emission": 0
+ },
+ "p408_alloy": {
+  "color": [
+   0.86,
+   0.87,
+   0.88,
+   1
+  ],
+  "metal": 0.9,
+  "rough": 0.3,
+  "emission": 0
+ },
+ "p408_alloy_side": {
+  "color": [
+   0.24,
+   0.245,
+   0.255,
+   1
+  ],
+  "metal": 0.7,
+  "rough": 0.36,
+  "emission": 0
+ },
+ "p408_disc": {
+  "color": [
+   0.42,
+   0.41,
+   0.4,
+   1
+  ],
+  "metal": 1,
+  "rough": 0.32,
+  "emission": 0
+ },
+ "p408_capa": {
+  "color": [
+   0.085,
+   0.087,
+   0.09,
+   1
+  ],
+  "metal": 0.6,
+  "rough": 0.35,
+  "emission": 0
+ },
+ "p408_badge": {
+  "color": [
+   0.8,
+   0.81,
+   0.83,
+   1
+  ],
+  "metal": 0.85,
+  "rough": 0.22,
+  "emission": 0
+ },
+ "p408_caliper": {
+  "color": [
+   0.1,
+   0.1,
+   0.1,
+   1
+  ],
+  "metal": 0.5,
+  "rough": 0.5,
+  "emission": 0
+ },
+ "p408_alloy_dark": {
+  "color": [
+   0.1,
+   0.1,
+   0.11,
+   1
+  ],
+  "metal": 0.7,
+  "rough": 0.35,
+  "emission": 0
+ },
+ "p408_soft": {
+  "color": [
+   0.105,
+   0.108,
+   0.115,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.62,
+  "emission": 0
+ },
+ "p408_leather": {
+  "color": [
+   0.1,
+   0.102,
+   0.107,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.46,
+  "emission": 0
+ },
+ "p408_perf": {
+  "color": [
+   0.105,
+   0.107,
+   0.112,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.52,
+  "emission": 0
+ },
+ "p408_stitch": {
+  "color": [
+   0.42,
+   0.42,
+   0.41,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.8,
+  "emission": 0
+ },
+ "p408_satin": {
+  "color": [
+   0.62,
+   0.63,
+   0.65,
+   1
+  ],
+  "metal": 1,
+  "rough": 0.28,
+  "emission": 0
+ },
+ "p408_headliner": {
+  "color": [
+   0.66,
+   0.65,
+   0.62,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.95,
+  "emission": 0
+ },
+ "p408_tecido": {
+  "color": [
+   0.085,
+   0.085,
+   0.09,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.95,
+  "emission": 0
+ },
+ "p408_carpet": {
+  "color": [
+   0.062,
+   0.062,
+   0.065,
+   1
+  ],
+  "metal": 0,
+  "rough": 1.0,
+  "emission": 0
+ },
+ "p408_mat": {
+  "color": [
+   0.055,
+   0.055,
+   0.058,
+   1
+  ],
+  "metal": 0,
+  "rough": 1.0,
+  "emission": 0
+ },
+ "p408_belt": {
+  "color": [
+   0.018,
+   0.018,
+   0.019,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.55,
+  "emission": 0
+ },
+ "p408_dial": {
+  "color": [
+   0.8,
+   0.8,
+   0.79,
+   1
+  ],
+  "metal": 0.05,
+  "rough": 0.55,
+  "emission": 0
+ },
+ "p408_dialb": {
+  "color": [
+   0.006,
+   0.005,
+   0.005,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.12,
+  "emission": 0
+ },
+ "p408_ink": {
+  "color": [
+   0.01,
+   0.01,
+   0.012,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.5,
+  "emission": 0
+ },
+ "p408_red_n": {
+  "color": [
+   0.55,
+   0.01,
+   0.008,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.5,
+  "emission": 0
+ },
+ "p408_needle": {
+  "color": [
+   0.75,
+   0.03,
+   0.01,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.35,
+  "emission": 0.6
+ },
+ "p408_print": {
+  "color": [
+   0.62,
+   0.63,
+   0.64,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.5,
+  "emission": 0
+ },
+ "p408_digit": {
+  "color": [
+   1.0,
+   0.05,
+   0.015,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.4,
+  "emission": 2.0
+ },
+ "p408_amber": {
+  "color": [
+   1.0,
+   0.42,
+   0.02,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.4,
+  "emission": 1.5
+ },
+ "p408_redbtn": {
+  "color": [
+   0.5,
+   0.02,
+   0.012,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.38,
+  "emission": 0
+ },
+ "p408_quadro": {
+  "color": [
+   0.09,
+   0.02,
+   0.012,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.12,
+  "emission": 0.3
+ },
+ "p408_lcd": {
+  "color": [
+   0.05,
+   0.006,
+   0.004,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.12,
+  "emission": 0
+ },
+ "p408_nav": {
+  "color": [
+   0.05,
+   0.09,
+   0.13,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.1,
+  "emission": 0.4
+ }
+}

@@ -1,0 +1,333 @@
+{
+// =====================================================================================
+//  PEUGEOT 408 THP  -  CÂMBIOS E DIFERENCIAL
+//
+//  As relações de marcha e o diferencial aparecem no menu "Tuning" do jogo
+//  (categoria Transmission / Differentials), então dá pra testar sem editar arquivo.
+//  Os valores "default" abaixo são o ponto de partida.
+//
+//  Velocidade (km/h) = rpm / (marcha * diferencial) * circunferência_pneu(m) * 0.06
+//  Pneu 215/45 R17 -> circunferência ~1,96 m
+// =====================================================================================
+
+// -------------------------------------------------------------------------------------
+//  AUTOMÁTICO 6 MARCHAS (Aisin AT6, conversor de torque) - o do 408 THP brasileiro
+// -------------------------------------------------------------------------------------
+"p408_transmission_6A": {
+    "information":{
+        "authors":"pre-mod 408 THP",
+        "name":"408 - Câmbio Automático 6 marchas (Aisin AT6)",
+        "value":2600,
+    },
+    "slotType" : "vivace_transmission",
+    "components":{
+        "transmission":{
+            "disableBellHousingTris":true,
+        },
+    },
+    "slots2": [
+        ["name",                  "allowTypes",              "denyTypes", "default",                  "description"],
+        ["vivace_transfer_case",  ["vivace_transfer_case"],  [], "vivace_transfer_case_FWD", "Transfer Case"],
+        ["vivace_differential_F", ["vivace_differential_F"], [], "vivace_differential_F",    "Front Differential"],
+    ],
+    // >>> EDITE AQUI (ou no menu Tuning): relações do câmbio automático
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$p408_at_R", "range", ":1", "Transmission", 3.193, 0.5, 5, "408 AT6 - Ré",     "Relação da marcha a ré", {"stepDis":0.001}],
+        ["$p408_at_1", "range", ":1", "Transmission", 4.044, 0.5, 5, "408 AT6 - 1ª",     "Relação da 1ª marcha",   {"stepDis":0.001}],
+        ["$p408_at_2", "range", ":1", "Transmission", 2.371, 0.5, 5, "408 AT6 - 2ª",     "Relação da 2ª marcha",   {"stepDis":0.001}],
+        ["$p408_at_3", "range", ":1", "Transmission", 1.556, 0.5, 5, "408 AT6 - 3ª",     "Relação da 3ª marcha",   {"stepDis":0.001}],
+        ["$p408_at_4", "range", ":1", "Transmission", 1.159, 0.5, 5, "408 AT6 - 4ª",     "Relação da 4ª marcha",   {"stepDis":0.001}],
+        ["$p408_at_5", "range", ":1", "Transmission", 0.852, 0.5, 5, "408 AT6 - 5ª",     "Relação da 5ª marcha",   {"stepDis":0.001}],
+        ["$p408_at_6", "range", ":1", "Transmission", 0.672, 0.5, 5, "408 AT6 - 6ª",     "Relação da 6ª marcha",   {"stepDis":0.001}],
+    ],
+    "powertrain": [
+        ["type", "name", "inputName", "inputIndex"],
+        ["torqueConverter", "torqueConverter", "mainEngine", 1],
+        ["automaticGearbox", "gearbox", "torqueConverter", 1, {"deformGroups":["gearbox"]}],
+    ],
+    "torqueConverter": {
+        "uiName":"Torque Converter",
+        //conversor de torque: stallTorqueRatio = multiplicação de torque na saída parada
+        "converterDiameter": 0.250,
+        "converterStiffness":9,
+        "couplingAVRatio":0.90,
+        "stallTorqueRatio":1.90,
+        //embreagem de bloqueio (lock-up): tem que aguentar o torque do motor (Stage 1 ~290 Nm)
+        "lockupClutchTorque":420,
+        "additionalEngineInertia":0.12,
+    },
+    "gearbox": {
+        "uiName":"Gearbox",
+        "gearRatios":["$=-$p408_at_R", 0, "$p408_at_1", "$p408_at_2", "$p408_at_3", "$p408_at_4", "$p408_at_5", "$p408_at_6"],
+        //tempo de troca em segundos (menor = troca mais rápida)
+        "gearChangeTime":0.35,
+        "parkLockTorque":2000,
+        "oneWayViscousCoef":30,
+        "friction":1.40,
+        "dynamicFriction":0.0014,
+        "torqueLossCoef": 0.017,
+        "gearboxNode:":["tra1l"],
+
+        "gearWhineCoefsInput":  [0.30, 0.00, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10],
+        "gearWhineCoefsOutput": [0.00, 0.00, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12],
+        "gearWhineInputEvent": "event:>Vehicle>Transmission>helical_01>twine_in",
+        "gearWhineOutputEvent": "event:>Vehicle>Transmission>helical_01>twine_out",
+    },
+    // >>> EDITE AQUI: comportamento das trocas
+    "vehicleController": {
+        //P R N D S(sport) M(manual/tiptronic)
+        "automaticModes":"PRNDSM",
+        "calculateOptimalLoadShiftPoints": true,
+        "useSmartAggressionCalculation": true,
+        "transmissionGearChangeDelay":0.5,
+        "shiftDownRPMOffsetCoef":1.2,
+        //rpm mínimo pra reduzir / subir marcha em uso leve  [R, N, 1ª, 2ª, 3ª...]
+        "lowShiftDownRPM":[0,0,0,1300,1350,1350,1350,1350],
+        "lowShiftUpRPM":[0,0,2000,1850,1800,1750,1750],
+        //lock-up do conversor: a partir de qual rpm/marcha "trava" (economia)
+        "torqueConverterLockupRPM":1300,
+        "torqueConverterLockupMinGear":2,
+        "torqueConverterHasPartialLockup":true,
+    },
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["vivace_transmission", ["vivace_engine","vivace_transmission"]],
+    ],
+    "nodes": [
+         ["id",    "posX", "posY", "posZ"],
+         {"selfCollision":false},
+         {"collision":true},
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"group":"vivace_transmission"},
+         //câmbio automático é mais pesado que o manual (óleo + conversor)
+         {"nodeWeight":12},
+         ["tra1r",-0.29,-1.375, 0.32],
+         ["tra1l", 0.29,-1.375, 0.32],
+         {"nodeWeight":2},
+         {"selfCollision":true},
+         ["tra2r", 0.37,-1.44, 0.29],
+         ["tra2l", 0.37,-1.663,0.305],
+         {"group":""},
+         //transmission mount node
+         ["em1l",  0.37,-1.5,   0.53, {"nodeWeight":3}],
+    ],
+    "beams": [
+          ["id1:",  "id2:"],
+          //--TRANSMISSION CONE--
+          {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":6001000,"beamDamp":300},
+          {"beamDeform":175000,"beamStrength":"FLT_MAX"},
+          {"deformGroup":"gearbox", "deformationTriggerRatio":0.001},
+          ["tra1l", "e1r"],
+          ["tra1l", "e3l"],
+          ["tra1l", "e1l"],
+          ["tra1l", "e3r"],
+          ["tra1r", "e2r"],
+          ["tra1r", "e4l"],
+          ["tra1r", "e1r"],
+          ["tra1r", "e3l"],
+          ["tra1r", "e2l"],
+          ["tra1r", "e4r"],
+          ["tra1r", "tra1l"],
+          ["tra2r", "e1r"],
+          ["tra2r", "e3r"],
+          ["tra2l", "e1l"],
+          ["tra2l", "e3l"],
+          ["tra2r", "tra2l"],
+          ["tra2r", "tra1l"],
+          ["tra2l", "tra1l"],
+          ["tra2r", "em1l"],
+          ["tra2l", "em1l"],
+          {"deformGroup":"", "deformationTriggerRatio":""},
+
+          //transmission mount node
+          {"beamSpring":3401000,"beamDamp":150},
+          {"beamDeform":90000,"beamStrength":"FLT_MAX"},
+          ["em1l",  "e3l"],
+          ["em1l",  "e3r"],
+          ["em1l",  "e4l"],
+          ["em1l",  "e4r"],
+          ["em1l",  "e1r"],
+          ["em1l",  "e1l"],
+          ["em1l",  "e2l"],
+          ["em1l",  "e2r"],
+          ["em1l",  "tra1l"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+    "triangles":[
+        ["id1:",  "id2:",  "id3:"],
+        {"groundModel":"metal"},
+        {"dragCoef":0},
+        ["em1l", "tra2l", "tra2r"],
+        ["tra2l", "e1l", "e1r"],
+        ["e1r", "tra2r", "tra2l"],
+        ["em1l", "tra2r", "tra1l"],
+        ["em1l", "tra1l", "e3r"],
+        ["tra1l", "e1r", "e3r"],
+        ["tra1l", "tra2r", "e1r"],
+        ["e1l", "tra2l", "em1l"],
+        ["em1l", "e3l", "e1l"],
+        ["e3r", "e3l", "em1l"],
+    ],
+},
+
+// -------------------------------------------------------------------------------------
+//  MANUAL 6 MARCHAS (opcional) - relações APROXIMADAS dos THP manuais da PSA.
+//  Confira numa ficha técnica e ajuste no menu Tuning.
+// -------------------------------------------------------------------------------------
+"p408_transmission_6M": {
+    "information":{
+        "authors":"pre-mod 408 THP",
+        "name":"408 - Câmbio Manual 6 marchas",
+        "value":1400,
+    },
+    "slotType" : "vivace_transmission",
+    "components":{
+        "transmission":{
+            "disableBellHousingTris":true,
+        },
+    },
+    "slots2": [
+        ["name",                  "allowTypes",              "denyTypes", "default",                  "description"],
+        ["vivace_flywheel",       ["vivace_flywheel"],       [], "vivace_flywheel",          "Flywheel",           {"coreSlot":true}],
+        ["vivace_transfer_case",  ["vivace_transfer_case"],  [], "vivace_transfer_case_FWD", "Transfer Case"],
+        ["vivace_differential_F", ["vivace_differential_F"], [], "vivace_differential_F",    "Front Differential"],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$p408_mt_R", "range", ":1", "Transmission", 3.58, 0.5, 5, "408 MT6 - Ré",     "Relação da marcha a ré", {"stepDis":0.01}],
+        ["$p408_mt_1", "range", ":1", "Transmission", 3.42, 0.5, 5, "408 MT6 - 1ª",     "Relação da 1ª marcha",   {"stepDis":0.01}],
+        ["$p408_mt_2", "range", ":1", "Transmission", 1.95, 0.5, 5, "408 MT6 - 2ª",     "Relação da 2ª marcha",   {"stepDis":0.01}],
+        ["$p408_mt_3", "range", ":1", "Transmission", 1.36, 0.5, 5, "408 MT6 - 3ª",     "Relação da 3ª marcha",   {"stepDis":0.01}],
+        ["$p408_mt_4", "range", ":1", "Transmission", 1.06, 0.5, 5, "408 MT6 - 4ª",     "Relação da 4ª marcha",   {"stepDis":0.01}],
+        ["$p408_mt_5", "range", ":1", "Transmission", 0.87, 0.5, 5, "408 MT6 - 5ª",     "Relação da 5ª marcha",   {"stepDis":0.01}],
+        ["$p408_mt_6", "range", ":1", "Transmission", 0.74, 0.5, 5, "408 MT6 - 6ª",     "Relação da 6ª marcha",   {"stepDis":0.01}],
+    ],
+    "powertrain": [
+        ["type", "name", "inputName", "inputIndex"],
+        ["manualGearbox", "gearbox", "clutch", 1, {"deformGroups":["gearbox"]}],
+    ],
+    "gearbox": {
+        "uiName":"Gearbox",
+        "gearRatios":["$=-$p408_mt_R", 0, "$p408_mt_1", "$p408_mt_2", "$p408_mt_3", "$p408_mt_4", "$p408_mt_5", "$p408_mt_6"],
+        "friction":1.21,
+        "dynamicFriction":0.00122,
+        "torqueLossCoef": 0.0155,
+        "gearboxNode:":["tra1l"],
+
+        "gearWhineCoefsInput":  [0.40, 0.00, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12],
+        "gearWhineCoefsOutput": [0.00, 0.00, 0.16, 0.16, 0.16, 0.16, 0.16, 0.16, 0.16, 0.16],
+        "gearWhineInputEvent": "event:>Vehicle>Transmission>helical_01>twine_in",
+        "gearWhineOutputEvent": "event:>Vehicle>Transmission>helical_01>twine_out",
+    },
+    "vehicleController": {
+        "calculateOptimalLoadShiftPoints": true,
+        "shiftDownRPMOffsetCoef":1.23,
+        "lowShiftDownRPM":[0,0,0,1400,1500,1400,1400,1400],
+        "lowShiftUpRPM":[0,0,3300,2900,2600,2600,2600],
+    },
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["vivace_transmission", ["vivace_engine","vivace_transmission"]],
+    ],
+    "nodes": [
+         ["id",    "posX", "posY", "posZ"],
+         {"selfCollision":false},
+         {"collision":true},
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"group":"vivace_transmission"},
+         {"nodeWeight":5},
+         ["tra1r",-0.29,-1.375, 0.32],
+         ["tra1l", 0.29,-1.375, 0.32],
+         {"nodeWeight":2},
+         {"selfCollision":true},
+         ["tra2r", 0.37,-1.44, 0.29],
+         ["tra2l", 0.37,-1.663,0.305],
+         {"group":""},
+         //transmission mount node
+         ["em1l",  0.37,-1.5,   0.53, {"nodeWeight":3}],
+    ],
+    "beams": [
+          ["id1:",  "id2:"],
+          //--TRANSMISSION CONE--
+          {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":6001000,"beamDamp":300},
+          {"beamDeform":175000,"beamStrength":"FLT_MAX"},
+          {"deformGroup":"gearbox", "deformationTriggerRatio":0.001},
+          ["tra1l", "e1r"],
+          ["tra1l", "e3l"],
+          ["tra1l", "e1l"],
+          ["tra1l", "e3r"],
+          ["tra1r", "e2r"],
+          ["tra1r", "e4l"],
+          ["tra1r", "e1r"],
+          ["tra1r", "e3l"],
+          ["tra1r", "e2l"],
+          ["tra1r", "e4r"],
+          ["tra1r", "tra1l"],
+          ["tra2r", "e1r"],
+          ["tra2r", "e3r"],
+          ["tra2l", "e1l"],
+          ["tra2l", "e3l"],
+          ["tra2r", "tra2l"],
+          ["tra2r", "tra1l"],
+          ["tra2l", "tra1l"],
+          ["tra2r", "em1l"],
+          ["tra2l", "em1l"],
+          {"deformGroup":"", "deformationTriggerRatio":""},
+
+          //transmission mount node
+          {"beamSpring":3401000,"beamDamp":150},
+          {"beamDeform":90000,"beamStrength":"FLT_MAX"},
+          ["em1l",  "e3l"],
+          ["em1l",  "e3r"],
+          ["em1l",  "e4l"],
+          ["em1l",  "e4r"],
+          ["em1l",  "e1r"],
+          ["em1l",  "e1l"],
+          ["em1l",  "e2l"],
+          ["em1l",  "e2r"],
+          ["em1l",  "tra1l"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+    "triangles":[
+        ["id1:",  "id2:",  "id3:"],
+        {"groundModel":"metal"},
+        {"dragCoef":0},
+        ["em1l", "tra2l", "tra2r"],
+        ["tra2l", "e1l", "e1r"],
+        ["e1r", "tra2r", "tra2l"],
+        ["em1l", "tra2r", "tra1l"],
+        ["em1l", "tra1l", "e3r"],
+        ["tra1l", "e1r", "e3r"],
+        ["tra1l", "tra2r", "e1r"],
+        ["e1l", "tra2l", "em1l"],
+        ["em1l", "e3l", "e1l"],
+        ["e3r", "e3l", "em1l"],
+    ],
+},
+
+// -------------------------------------------------------------------------------------
+//  DIFERENCIAL (relação final) AJUSTÁVEL
+//  Vai no slot "Front Final Drive" dentro de "Front Differential".
+//  Automático: ~3,33 (aprox.) | Manual: ~4,06 (aprox.) -> cada config (.pc) já define o seu
+// -------------------------------------------------------------------------------------
+"p408_finaldrive_F": {
+    "information":{
+        "authors":"pre-mod 408 THP",
+        "name":"408 - Diferencial ajustável",
+        "value":300,
+    },
+    "slotType" : "vivace_finaldrive_F",
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$p408_finaldrive", "range", ":1", "Differentials", 3.33, 2.5, 5.5, "408 - Relação final (diferencial)", "Maior = mais força e menos velocidade final", {"subCategory":"Front", "stepDis":0.01}],
+    ],
+    "torsionReactorF" : {
+        "gearRatio":"$p408_finaldrive",
+    },
+},
+}

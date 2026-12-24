@@ -1,0 +1,14 @@
+{
+  "Configuration":"Peugeot 408 Griffe THP (AT6)",
+  "Description":"Pré-mod do Peugeot 408 THP: motor 1.6 THP 16V de 165 cv e 24,5 kgfm, câmbio automático de 6 marchas (Aisin AT6), tração dianteira. Montado sobre o Cherrier Vivace.",
+  "Config Type":"Factory",
+  "Drivetrain":"FWD",
+  "Fuel Type":"Gasoline",
+  "Induction Type":"Turbo",
+  "Propulsion":"ICE",
+  "Transmission":"Automatic",
+  "Power":165,
+  "Torque":240,
+  "Value":26000,
+  "defaultPaintName1":"Blanc Lavande"
+}

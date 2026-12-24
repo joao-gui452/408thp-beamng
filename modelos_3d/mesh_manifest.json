@@ -1,0 +1,664 @@
+{
+ "reference": "Peugeot 408 THP sedan brasileiro 2017 (facelift)",
+ "units": "metres",
+ "front": "-Y",
+ "lamps": {
+  "lowbeam": [
+   0.5708896791483977,
+   -2.0523416407706003,
+   0.7183518441496691
+  ],
+  "highbeam": [
+   0.7132912798067081,
+   -1.9067847123538206,
+   0.75379327148038
+  ],
+  "signal": [
+   0.7919387901621053,
+   -1.7793128051579812,
+   0.8289509690264257
+  ],
+  "tail": [
+   0.6937120109754669,
+   2.1764507214115936,
+   0.8967651027044512
+  ]
+ },
+ "dials": {
+  "tacho": {
+   "pos": [
+    0.469,
+    -0.66520825,
+    0.9183472500000001
+   ],
+   "a0": -125,
+   "a1": 115,
+   "r": 0.0535
+  },
+  "speedo": {
+   "pos": [
+    0.267,
+    -0.66520825,
+    0.9183472500000001
+   ],
+   "a0": -125,
+   "a1": 125,
+   "r": 0.0535
+  },
+  "temp": {
+   "pos": [
+    0.394,
+    -0.68199075,
+    0.9643827500000001
+   ],
+   "a0": -60,
+   "a1": 60,
+   "r": 0.0205
+  },
+  "fuel": {
+   "pos": [
+    0.34199999999999997,
+    -0.68199075,
+    0.9643827500000001
+   ],
+   "a0": -60,
+   "a1": 60,
+   "r": 0.0205
+  }
+ },
+ "total_triangles": 1022487,
+ "parts": {
+  "p408_body": {
+   "triangles": 49667,
+   "materials": [
+    "p408_black",
+    "p408_vao",
+    "p408_gloss",
+    "p408_trim",
+    "p408_rubber"
+   ]
+  },
+  "p408_brakelight_L": {
+   "triangles": 1166,
+   "materials": [
+    "p408_tail"
+   ]
+  },
+  "p408_brakelight_R": {
+   "triangles": 1166,
+   "materials": [
+    "p408_tail"
+   ]
+  },
+  "p408_bumper_F": {
+   "triangles": 108109,
+   "materials": [
+    "p408_paint",
+    "p408_chrome",
+    "p408_black",
+    "p408_badge",
+    "p408_fog",
+    "p408_bulb",
+    "p408_headlight_lens",
+    "p408_plate",
+    "p408_plate_text"
+   ]
+  },
+  "p408_bumper_R": {
+   "triangles": 42428,
+   "materials": [
+    "p408_paint",
+    "p408_black",
+    "p408_chrome",
+    "p408_red",
+    "p408_plate",
+    "p408_plate_text"
+   ]
+  },
+  "p408_carpet": {
+   "triangles": 15470,
+   "materials": [
+    "p408_carpet",
+    "p408_mat",
+    "p408_black",
+    "p408_belt",
+    "p408_satin"
+   ]
+  },
+  "p408_chmsl": {
+   "triangles": 152,
+   "materials": [
+    "p408_chmsl"
+   ]
+  },
+  "p408_console": {
+   "triangles": 11186,
+   "materials": [
+    "p408_black",
+    "p408_rubber",
+    "p408_chrome",
+    "p408_satin",
+    "p408_leather",
+    "p408_stitch"
+   ]
+  },
+  "p408_dash": {
+   "triangles": 68733,
+   "materials": [
+    "p408_soft",
+    "p408_black",
+    "p408_vao",
+    "p408_gloss",
+    "p408_chrome",
+    "p408_satin",
+    "p408_quadro",
+    "p408_print",
+    "p408_red",
+    "p408_nav",
+    "p408_rubber",
+    "p408_amber",
+    "p408_dialb",
+    "p408_digit"
+   ]
+  },
+  "p408_door_FL": {
+   "triangles": 50043,
+   "materials": [
+    "p408_black",
+    "p408_paint",
+    "p408_gloss",
+    "p408_trim",
+    "p408_chrome"
+   ]
+  },
+  "p408_door_FR": {
+   "triangles": 50043,
+   "materials": [
+    "p408_black",
+    "p408_paint",
+    "p408_gloss",
+    "p408_trim",
+    "p408_chrome"
+   ]
+  },
+  "p408_door_RL": {
+   "triangles": 50951,
+   "materials": [
+    "p408_black",
+    "p408_paint",
+    "p408_gloss",
+    "p408_trim",
+    "p408_chrome"
+   ]
+  },
+  "p408_door_RR": {
+   "triangles": 50951,
+   "materials": [
+    "p408_black",
+    "p408_paint",
+    "p408_gloss",
+    "p408_trim",
+    "p408_chrome"
+   ]
+  },
+  "p408_doorglass_FL": {
+   "triangles": 1381,
+   "materials": [
+    "p408_glass"
+   ]
+  },
+  "p408_doorglass_FR": {
+   "triangles": 1381,
+   "materials": [
+    "p408_glass"
+   ]
+  },
+  "p408_doorglass_RL": {
+   "triangles": 1268,
+   "materials": [
+    "p408_glass"
+   ]
+  },
+  "p408_doorglass_RR": {
+   "triangles": 1268,
+   "materials": [
+    "p408_glass"
+   ]
+  },
+  "p408_doorpanel_FL": {
+   "triangles": 31453,
+   "materials": [
+    "p408_leather",
+    "p408_black",
+    "p408_soft",
+    "p408_vao",
+    "p408_chrome",
+    "p408_gloss",
+    "p408_satin",
+    "p408_stitch"
+   ]
+  },
+  "p408_doorpanel_FR": {
+   "triangles": 31453,
+   "materials": [
+    "p408_leather",
+    "p408_black",
+    "p408_soft",
+    "p408_vao",
+    "p408_chrome",
+    "p408_gloss",
+    "p408_satin",
+    "p408_stitch"
+   ]
+  },
+  "p408_doorpanel_RL": {
+   "triangles": 29805,
+   "materials": [
+    "p408_leather",
+    "p408_black",
+    "p408_soft",
+    "p408_vao",
+    "p408_chrome",
+    "p408_gloss",
+    "p408_satin",
+    "p408_stitch"
+   ]
+  },
+  "p408_doorpanel_RR": {
+   "triangles": 29805,
+   "materials": [
+    "p408_leather",
+    "p408_black",
+    "p408_soft",
+    "p408_vao",
+    "p408_chrome",
+    "p408_gloss",
+    "p408_satin",
+    "p408_stitch"
+   ]
+  },
+  "p408_drl_L": {
+   "triangles": 1404,
+   "materials": [
+    "p408_drl"
+   ]
+  },
+  "p408_drl_R": {
+   "triangles": 1404,
+   "materials": [
+    "p408_drl"
+   ]
+  },
+  "p408_fender_FL": {
+   "triangles": 5042,
+   "materials": [
+    "p408_paint"
+   ]
+  },
+  "p408_fender_FR": {
+   "triangles": 5042,
+   "materials": [
+    "p408_paint"
+   ]
+  },
+  "p408_gauges": {
+   "triangles": 10149,
+   "materials": [
+    "p408_dial",
+    "p408_dialb",
+    "p408_ink",
+    "p408_red_n",
+    "p408_quadro",
+    "p408_gloss",
+    "p408_lcd"
+   ]
+  },
+  "p408_handbrake": {
+   "triangles": 444,
+   "materials": [
+    "p408_leather",
+    "p408_black",
+    "p408_chrome"
+   ]
+  },
+  "p408_headlight_L": {
+   "triangles": 13246,
+   "materials": [
+    "p408_reflector",
+    "p408_headlight_lens",
+    "p408_black",
+    "p408_chrome",
+    "p408_gloss",
+    "p408_bulb"
+   ]
+  },
+  "p408_headlight_R": {
+   "triangles": 13246,
+   "materials": [
+    "p408_reflector",
+    "p408_headlight_lens",
+    "p408_black",
+    "p408_chrome",
+    "p408_gloss",
+    "p408_bulb"
+   ]
+  },
+  "p408_highbeam_L": {
+   "triangles": 128,
+   "materials": [
+    "p408_highbeam"
+   ]
+  },
+  "p408_highbeam_R": {
+   "triangles": 128,
+   "materials": [
+    "p408_highbeam"
+   ]
+  },
+  "p408_hood": {
+   "triangles": 9835,
+   "materials": [
+    "p408_paint",
+    "p408_black"
+   ]
+  },
+  "p408_lowbeam_L": {
+   "triangles": 180,
+   "materials": [
+    "p408_lowbeam"
+   ]
+  },
+  "p408_lowbeam_R": {
+   "triangles": 180,
+   "materials": [
+    "p408_lowbeam"
+   ]
+  },
+  "p408_mirror_L": {
+   "triangles": 2277,
+   "materials": [
+    "p408_paint",
+    "p408_gloss",
+    "p408_black"
+   ]
+  },
+  "p408_mirror_R": {
+   "triangles": 2277,
+   "materials": [
+    "p408_paint",
+    "p408_gloss",
+    "p408_black"
+   ]
+  },
+  "p408_mirror_glass_L": {
+   "triangles": 28,
+   "materials": [
+    "p408_mirror"
+   ]
+  },
+  "p408_mirror_glass_R": {
+   "triangles": 28,
+   "materials": [
+    "p408_mirror"
+   ]
+  },
+  "p408_mirror_signal_L": {
+   "triangles": 44,
+   "materials": [
+    "p408_signal_L"
+   ]
+  },
+  "p408_mirror_signal_R": {
+   "triangles": 44,
+   "materials": [
+    "p408_signal_R"
+   ]
+  },
+  "p408_needle_big": {
+   "triangles": 391,
+   "materials": [
+    "p408_needle",
+    "p408_gloss"
+   ]
+  },
+  "p408_needle_small": {
+   "triangles": 184,
+   "materials": [
+    "p408_needle",
+    "p408_gloss"
+   ]
+  },
+  "p408_quarterpanel_L": {
+   "triangles": 17400,
+   "materials": [
+    "p408_paint",
+    "p408_black"
+   ]
+  },
+  "p408_quarterpanel_R": {
+   "triangles": 18323,
+   "materials": [
+    "p408_paint",
+    "p408_black"
+   ]
+  },
+  "p408_rearwindow": {
+   "triangles": 1192,
+   "materials": [
+    "p408_glass"
+   ]
+  },
+  "p408_reverse_L": {
+   "triangles": 641,
+   "materials": [
+    "p408_reverse"
+   ]
+  },
+  "p408_reverse_R": {
+   "triangles": 641,
+   "materials": [
+    "p408_reverse"
+   ]
+  },
+  "p408_roof": {
+   "triangles": 5152,
+   "materials": [
+    "p408_paint"
+   ]
+  },
+  "p408_roof_int": {
+   "triangles": 41116,
+   "materials": [
+    "p408_headliner",
+    "p408_black",
+    "p408_soft",
+    "p408_headlight_lens",
+    "p408_mirror"
+   ]
+  },
+  "p408_seat_FL": {
+   "triangles": 34438,
+   "materials": [
+    "p408_leather",
+    "p408_perf",
+    "p408_stitch",
+    "p408_black",
+    "p408_chrome",
+    "p408_satin",
+    "p408_redbtn"
+   ]
+  },
+  "p408_seat_FR": {
+   "triangles": 34438,
+   "materials": [
+    "p408_leather",
+    "p408_perf",
+    "p408_stitch",
+    "p408_black",
+    "p408_chrome",
+    "p408_satin",
+    "p408_redbtn"
+   ]
+  },
+  "p408_seats_R": {
+   "triangles": 32269,
+   "materials": [
+    "p408_leather",
+    "p408_perf",
+    "p408_stitch",
+    "p408_carpet",
+    "p408_black",
+    "p408_redbtn"
+   ]
+  },
+  "p408_shelf": {
+   "triangles": 2256,
+   "materials": [
+    "p408_tecido",
+    "p408_black"
+   ]
+  },
+  "p408_shifter_A": {
+   "triangles": 1108,
+   "materials": [
+    "p408_chrome",
+    "p408_leather",
+    "p408_gloss"
+   ]
+  },
+  "p408_shifter_M": {
+   "triangles": 662,
+   "materials": [
+    "p408_chrome",
+    "p408_leather",
+    "p408_satin",
+    "p408_print"
+   ]
+  },
+  "p408_shifter_boot_M": {
+   "triangles": 2284,
+   "materials": [
+    "p408_leather",
+    "p408_chrome"
+   ]
+  },
+  "p408_shifterbase_A": {
+   "triangles": 1490,
+   "materials": [
+    "p408_chrome",
+    "p408_vao",
+    "p408_ink"
+   ]
+  },
+  "p408_sideskirt_L": {
+   "triangles": 2963,
+   "materials": [
+    "p408_paint"
+   ]
+  },
+  "p408_sideskirt_R": {
+   "triangles": 2963,
+   "materials": [
+    "p408_paint"
+   ]
+  },
+  "p408_signal_FL": {
+   "triangles": 162,
+   "materials": [
+    "p408_signal_L"
+   ]
+  },
+  "p408_signal_FR": {
+   "triangles": 162,
+   "materials": [
+    "p408_signal_R"
+   ]
+  },
+  "p408_signal_RL": {
+   "triangles": 1189,
+   "materials": [
+    "p408_seta_L",
+    "p408_signal_L"
+   ]
+  },
+  "p408_signal_RR": {
+   "triangles": 1189,
+   "materials": [
+    "p408_seta_R",
+    "p408_signal_R"
+   ]
+  },
+  "p408_steering_wheel": {
+   "triangles": 43185,
+   "materials": [
+    "p408_leather",
+    "p408_vao",
+    "p408_stitch",
+    "p408_soft",
+    "p408_badge",
+    "p408_black"
+   ]
+  },
+  "p408_sunroof": {
+   "triangles": 1547,
+   "materials": [
+    "p408_glassd"
+   ]
+  },
+  "p408_taillight_L": {
+   "triangles": 6429,
+   "materials": [
+    "p408_box",
+    "p408_taild",
+    "p408_lente2",
+    "p408_redd",
+    "p408_lente"
+   ]
+  },
+  "p408_taillight_R": {
+   "triangles": 6429,
+   "materials": [
+    "p408_box",
+    "p408_taild",
+    "p408_lente2",
+    "p408_redd",
+    "p408_lente"
+   ]
+  },
+  "p408_trunklid": {
+   "triangles": 29596,
+   "materials": [
+    "p408_redd",
+    "p408_tail",
+    "p408_box",
+    "p408_taild",
+    "p408_lente",
+    "p408_lente2",
+    "p408_reverse",
+    "p408_paint",
+    "p408_carpet",
+    "p408_badge",
+    "p408_chrome"
+   ]
+  },
+  "p408_windshield": {
+   "triangles": 21537,
+   "materials": [
+    "p408_glass",
+    "p408_gloss"
+   ]
+  },
+  "p408_wheel": {
+   "triangles": 18146,
+   "materials": [
+    "p408_alloy",
+    "p408_alloy_side",
+    "p408_black",
+    "p408_alloy_dark",
+    "p408_chrome",
+    "p408_capa",
+    "p408_badge"
+   ]
+  }
+ }
+}

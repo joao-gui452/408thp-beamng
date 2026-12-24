@@ -1,0 +1,14 @@
+{
+  "Configuration": "408 Griffe THP 2017 (AT6) - 5 pessoas",
+  "Description": "Peugeot 408 THP brasileiro 2017 (facelift). Carroceria, rodas e interior modelados para o projeto; estrutura fisica e pneus do Cherrier Vivace. Motor THP do projeto. Sai com 5 pessoas a bordo (375 kg, ajustavel).",
+  "Config Type": "Factory",
+  "Drivetrain": "FWD",
+  "Fuel Type": "Gasoline",
+  "Induction Type": "Turbo",
+  "Propulsion": "ICE",
+  "Transmission": "Automatic",
+  "Power": 165,
+  "Torque": 240,
+  "Value": 26000,
+  "defaultPaintName1": "silver"
+}

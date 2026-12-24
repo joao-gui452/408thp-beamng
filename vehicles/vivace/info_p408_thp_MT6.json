@@ -1,0 +1,14 @@
+{
+  "Configuration":"Peugeot 408 THP (Manual 6M)",
+  "Description":"Pré-mod do Peugeot 408 THP com câmbio manual de 6 marchas (relações aproximadas). Motor 1.6 THP 16V de 165 cv e 24,5 kgfm. Montado sobre o Cherrier Vivace.",
+  "Config Type":"Factory",
+  "Drivetrain":"FWD",
+  "Fuel Type":"Gasoline",
+  "Induction Type":"Turbo",
+  "Propulsion":"ICE",
+  "Transmission":"Manual",
+  "Power":165,
+  "Torque":240,
+  "Value":24500,
+  "defaultPaintName1":"Blanc Lavande"
+}

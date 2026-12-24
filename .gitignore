@@ -1,0 +1,18 @@
+# Arquivos originais da BeamNG, usados só como molde: não redistribuir
+_referencia_blender/
+
+# Gerados: tools/package_p408.py refaz o pacote
+dist/
+__pycache__/
+*.pyc
+*.log
+*.blend1
+*.blend2
+
+# Modelo antigo de 2016, substituído pelo de 2017
+modelos_3d/Peugeot_408_THP_2016.blend
+modelos_3d/p408_exterior.glb
+
+# Windows
+Thumbs.db
+desktop.ini

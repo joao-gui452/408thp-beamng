@@ -1,0 +1,181 @@
+{
+// =====================================================================================
+//  PEUGEOT 408 THP  -  SUSPENSÃO (McPherson na frente, eixo de torção atrás)
+//
+//  Tudo aqui aparece no menu "Tuning" do jogo (categoria Suspension), com nomes "408 - ...".
+//  Acerto de sedã médio confortável: ~1,1 Hz na frente e ~1,4 Hz atrás com o carro vazio,
+//  curso longo e batente em 2 estágios (poliuretano macio e progressivo, depois o duro).
+//
+//  Truque da altura: a pré-carga da mola é  FORÇA / rigidez + correção de altura + ajuste.
+//  Assim, se você endurecer a mola, o carro vazio NÃO sobe nem desce sozinho;
+//  a altura só muda pelo slider "Altura". Medido no jogo, vazio (1574 kg, sem ocupantes):
+//     dianteira: 4230 N por lado, correção de +11 mm (antes -32,2: o carro ficava de bico baixo)
+//     traseira:  2575 N por lado, correção de +10 mm (antes -11,5)
+//  Meça a altura com o freio de mão SOLTO: com a roda travada o pneu segura a traseira no alto.
+//  Se deixar o carro mais pesado/leve, ajuste essas forças.
+//
+//  Batentes: shortBoundRange é contado do comprimento de PROJETO, não do carro parado.
+//     dianteira (na mola):         macio em 60 mm, duro em 103 mm (parado: vazio -4, 5 pessoas 17)
+//     traseira (no amortecedor):   macio em 50 mm, duro em 100 mm (parado: vazio -6, 5 pessoas 44)
+//  Não passe o duro de ~105 mm: a suspensão base do Vivace tem outro limite, de 1000 kN/m,
+//  em 120 mm (fh1-fs1 na frente, rh3-r3 atrás). Encostar nele é uma pancada seca.
+// =====================================================================================
+
+"p408_strut_F": {
+  "information":{
+      "authors":"pre-mod 408 THP",
+      "name":"408 - Amortecedores/Molas Dianteiros (ajustáveis)",
+      "value":450,
+  },
+  "slotType" : "vivace_strut_F",
+  "variables": [
+      ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+      ["$p408_spring_F",       "range", "N/m",   "Suspension", 23000, 12000, 45000, "408 - Mola dianteira",               "Rigidez da mola",               {"stepDis":500,   "subCategory":"Front"}],
+      ["$p408_height_F",       "range", "+m",    "Suspension", 0,     -0.03, 0.04,  "408 - Altura dianteira",             "Sobe/desce a frente",           {"stepDis":0.005, "subCategory":"Front"}],
+      ["$p408_damp_bump_F",    "range", "N/m/s", "Suspension", 1600,  600,   8000, "408 - Amortecedor diant. (compressão)", "Carga do amortecedor ao comprimir", {"stepDis":100, "subCategory":"Front"}],
+      ["$p408_damp_rebound_F", "range", "N/m/s", "Suspension", 3000,  1200,  15000, "408 - Amortecedor diant. (retorno)",    "Carga do amortecedor ao estender",  {"stepDis":100, "subCategory":"Front"}],
+  ],
+  "flexbodies": [
+      ["mesh", "[group]:", "nonFlexMaterials"],
+      ["vivace_strut_front", ["vivace_shockbottom_F","vivace_shocktop_F"]],
+  ],
+  "nodes":[
+       ["id",   "posX", "posY", "posZ"],
+       {"frictionCoef":0.5},
+       {"nodeMaterial":"|NM_METAL"},
+       {"selfCollision":true},
+       {"collision":true},
+
+       //torres dos amortecedores
+       {"nodeWeight":9},
+       {"selfCollision":false},
+       ["fs1r",-0.5647,-1.2674, 0.8580, {"group":["vivace_body","vivace_shocktop_F","vivace_strutbar"]}],
+       ["fs1l", 0.5647,-1.2674, 0.8580, {"group":["vivace_body","vivace_shocktop_F","vivace_strutbar"]}],
+       {"selfCollision":true},
+       {"group":""},
+  ],
+  "beams": [
+        ["id1:", "id2:"],
+        //molas
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+        {"beamDeform":20000,"beamStrength":150000},
+        {"beamSpring":"$p408_spring_F","beamDamp":0},
+        ["fh4r", "fs1r", {"precompressionRange":"$=4230 / $p408_spring_F + 0.0110 + $p408_height_F","soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01","colorFactor":0.5,"attackFactor":10,"volumeFactor":1.4,"decayFactor":10,"noiseFactor":0.01,"pitchFactor":0.2,"maxStress":2800}],
+        ["fh4l", "fs1l", {"precompressionRange":"$=4230 / $p408_spring_F + 0.0110 + $p408_height_F","soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01","colorFactor":0.5,"attackFactor":10,"volumeFactor":1.4,"decayFactor":10,"noiseFactor":0.01,"pitchFactor":0.2,"maxStress":2800}],
+        //batente macio (poliuretano): entra aos poucos
+        {"beamPrecompression":1, "beamType":"|BOUNDED", "beamLongBound":1, "beamShortBound":1},
+        {"beamSpring":0,"beamDamp":0},
+        {"beamLimitSpring":50000,"beamLimitDamp":2000},
+        ["fh4r", "fs1r", {"longBoundRange":1,"shortBoundRange":0.06,"boundZone":0.05,"beamLimitDampRebound":0,"dampCutoffHz":500}],
+        ["fh4l", "fs1l", {"longBoundRange":1,"shortBoundRange":0.06,"boundZone":0.05,"beamLimitDampRebound":0,"dampCutoffHz":500}],
+        //amortecedores (a parte "Fast" é 75% da carga: retorno ~1,8x a compressão)
+        {"beamSpring":0,"beamDamp":"$p408_damp_bump_F"},
+        {"beamLimitSpring":0,"beamLimitDamp":0},
+        ["fh1r", "fs1r", {"name":"damper_FR","beamDampFast":"$=$p408_damp_bump_F * 0.75","beamDampRebound":"$p408_damp_rebound_F","beamDampReboundFast":"$=$p408_damp_rebound_F * 0.75","beamDampVelocitySplit":0.2,"dampCutoffHz":500}],
+        ["fh1l", "fs1l", {"name":"damper_FL","beamDampFast":"$=$p408_damp_bump_F * 0.75","beamDampRebound":"$p408_damp_rebound_F","beamDampReboundFast":"$=$p408_damp_rebound_F * 0.75","beamDampVelocitySplit":0.2,"dampCutoffHz":500}],
+        //batente duro (só compressão)
+        {"beamSpring":0,"beamDamp":0},
+        {"beamLimitSpring":300000,"beamLimitDamp":10000},
+        ["fh4r", "fs1r", {"longBoundRange":1,"shortBoundRange":0.103,"boundZone":0.02,"beamLimitDampRebound":0,"dampCutoffHz":400}],
+        ["fh4l", "fs1l", {"longBoundRange":1,"shortBoundRange":0.103,"boundZone":0.02,"beamLimitDampRebound":0,"dampCutoffHz":400}],
+        //batente de retorno (fim da extensão): zona longa para a roda não "estalar" ao cair
+        {"beamLimitSpring":120000,"beamLimitDamp":0},
+        ["fh4r", "fs1r", {"longBoundRange":0.055,"shortBoundRange":1,"boundZone":0.04,"beamLimitDampRebound":1000,"dampCutoffHz":400}],
+        ["fh4l", "fs1l", {"longBoundRange":0.055,"shortBoundRange":1,"boundZone":0.04,"beamLimitDampRebound":1000,"dampCutoffHz":400}],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+   ],
+},
+
+"p408_spring_R": {
+    "information":{
+        "authors":"pre-mod 408 THP",
+        "name":"408 - Molas Traseiras (ajustáveis)",
+        "value":250,
+    },
+    "slotType" : "vivace_spring_R",
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$p408_spring_R", "range", "N/m", "Suspension", 21500, 10000, 40000, "408 - Mola traseira",   "Rigidez da mola",        {"stepDis":500,   "subCategory":"Rear"}],
+        ["$p408_height_R", "range", "+m",  "Suspension", 0,     -0.03, 0.04,  "408 - Altura traseira", "Sobe/desce a traseira",  {"stepDis":0.005, "subCategory":"Rear"}],
+    ],
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["vivace_spring_R_torsionbeam", ["vivace_spring_R","vivace_lowerarm_R"]],
+    ],
+    "nodes":[
+         ["id",   "posX", "posY", "posZ"],
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"selfCollision":true},
+         {"collision":true},
+
+         {"nodeWeight":7.0},
+         ["r1rr",-0.444, 1.37, 0.44, {"group":["vivace_body", "vivace_spring_R"]}],
+         ["r1ll", 0.444, 1.37, 0.44, {"group":["vivace_body", "vivace_spring_R"]}],
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+          {"beamDeform":20000,"beamStrength":150000},
+          {"beamSpring":"$p408_spring_R","beamDamp":0},
+          ["rh3l", "r1ll", {"precompressionRange":"$=2575 / $p408_spring_R + 0.0100 + $p408_height_R","soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01","colorFactor":0.6,"attackFactor":10,"volumeFactor":1.4,"decayFactor":10,"noiseFactor":0.01,"pitchFactor":0.2,"maxStress":1300}],
+          ["rh3r", "r1rr", {"precompressionRange":"$=2575 / $p408_spring_R + 0.0100 + $p408_height_R","soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01","colorFactor":0.6,"attackFactor":10,"volumeFactor":1.4,"decayFactor":10,"noiseFactor":0.01,"pitchFactor":0.2,"maxStress":1300}],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+
+"p408_shock_R": {
+    "information":{
+        "authors":"pre-mod 408 THP",
+        "name":"408 - Amortecedores Traseiros (ajustáveis)",
+        "value":300,
+    },
+    "slotType" : "vivace_shock_R",
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$p408_damp_bump_R",    "range", "N/m/s", "Suspension", 1800, 500,  6000,  "408 - Amortecedor tras. (compressão)", "Carga do amortecedor ao comprimir", {"stepDis":100, "subCategory":"Rear"}],
+        ["$p408_damp_rebound_R", "range", "N/m/s", "Suspension", 3200, 1000, 10000, "408 - Amortecedor tras. (retorno)",    "Carga do amortecedor ao estender",  {"stepDis":100, "subCategory":"Rear"}],
+    ],
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["vivace_shock_R_torsionbeam", ["vivace_shock_R"]],
+    ],
+    "nodes":[
+         ["id",   "posX", "posY", "posZ"],
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"selfCollision":true},
+         {"collision":true},
+
+         {"nodeWeight":8.0},
+         ["r3rr",-0.496, 1.42, 0.677, {"group":["vivace_body", "vivace_shock_R"]}],
+         ["r3ll", 0.496, 1.42, 0.677, {"group":["vivace_body", "vivace_shock_R"]}],
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          {"beamPrecompression":1.0, "beamType":"|BOUNDED", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamDeform":17000,"beamStrength":175000},
+          {"beamLimitSpring":0,"beamLimitDamp":0},
+          {"beamSpring":0,"beamDamp":"$p408_damp_bump_R"},
+          ["rh1r", "r3rr", {"name":"damper_RR","beamDampFast":"$=$p408_damp_bump_R * 0.75","beamDampRebound":"$p408_damp_rebound_R","beamDampReboundFast":"$=$p408_damp_rebound_R * 0.75","beamDampVelocitySplit":0.17,"dampCutoffHz":500}],
+          ["rh1l", "r3ll", {"name":"damper_RL","beamDampFast":"$=$p408_damp_bump_R * 0.75","beamDampRebound":"$p408_damp_rebound_R","beamDampReboundFast":"$=$p408_damp_rebound_R * 0.75","beamDampVelocitySplit":0.17,"dampCutoffHz":500}],
+          //batente macio (poliuretano): entra aos poucos
+          {"beamSpring":0,"beamDamp":0},
+          {"beamLimitSpring":42000,"beamLimitDamp":1800},
+          ["rh1r", "r3rr", {"longBoundRange":1,"shortBoundRange":0.05,"boundZone":0.06,"beamLimitDampRebound":0,"dampCutoffHz":500}],
+          ["rh1l", "r3ll", {"longBoundRange":1,"shortBoundRange":0.05,"boundZone":0.06,"beamLimitDampRebound":0,"dampCutoffHz":500}],
+          //batente duro (só compressão)
+          {"beamSpring":0,"beamDamp":0},
+          {"beamLimitSpring":250000,"beamLimitDamp":6000},
+          ["rh1r", "r3rr", {"longBoundRange":1,"shortBoundRange":0.1,"boundZone":0.02,"beamLimitDampRebound":0,"dampCutoffHz":500}],
+          ["rh1l", "r3ll", {"longBoundRange":1,"shortBoundRange":0.1,"boundZone":0.02,"beamLimitDampRebound":0,"dampCutoffHz":500}],
+          //batente de retorno (fim da extensão): zona longa para a roda não "estalar" ao cair
+          {"beamLimitSpring":80000,"beamLimitDamp":0},
+          ["rh1r", "r3rr", {"longBoundRange":0.07,"shortBoundRange":1,"boundZone":0.04,"beamLimitDampRebound":1000,"dampCutoffHz":500}],
+          ["rh1l", "r3ll", {"longBoundRange":0.07,"shortBoundRange":1,"boundZone":0.04,"beamLimitDampRebound":1000,"dampCutoffHz":500}],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+}

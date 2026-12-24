@@ -1,0 +1,14 @@
+{
+  "Configuration": "408 THP 2017 Manual (MT6)",
+  "Description": "Peugeot 408 THP brasileiro 2017 (facelift). Carroceria, rodas e interior modelados para o projeto; estrutura fisica e pneus do Cherrier Vivace. Motor THP do projeto.",
+  "Config Type": "Factory",
+  "Drivetrain": "FWD",
+  "Fuel Type": "Gasoline",
+  "Induction Type": "Turbo",
+  "Propulsion": "ICE",
+  "Transmission": "Manual",
+  "Power": 165,
+  "Torque": 240,
+  "Value": 24500,
+  "defaultPaintName1": "silver"
+}
