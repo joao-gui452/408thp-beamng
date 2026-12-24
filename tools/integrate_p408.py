@@ -98,7 +98,7 @@ INT('vivace_shelf','p408_shelf',[row('p408_shelf','vivace_shelf')],'Tampao trase
 # --- carga: ocupantes com peso regulavel (presos as estruturas dos bancos)
 PESSOAS=[('mot',.368,'F',1),('pas',-.368,'F',-1),('te',.385,'R',1),('td',-.385,'R',-1),('tc',0.,'R',0)]
 def carga(nome,titulo,quem,bagagem=False):
-    N=[['id','posX','posY','posZ'],{'nodeMaterial':'|NM_METAL'},{'frictionCoef':.5},{'collision':False},{'selfCollision':False}];Bm=[['id1:','id2:'],{'beamPrecompression':1,'beamType':'|NORMAL','beamLongBound':1,'beamShortBound':1},{'beamDeform':'FLT_MAX','beamStrength':'FLT_MAX'},{'optional':True},{'beamSpring':70000,'beamDamp':450}];fx_=[['mesh','[group]:','nonFlexMaterials']]
+    N=[['id','posX','posY','posZ'],{'nodeMaterial':'|NM_METAL'},{'frictionCoef':.5},{'collision':False},{'selfCollision':False}];Bm=[['id1:','id2:'],{'beamPrecompression':1,'beamType':'|NORMAL','beamLongBound':1,'beamShortBound':1},{'beamDeform':'FLT_MAX','beamStrength':'FLT_MAX'},{'optional':True},{'beamSpring':70000,'beamDamp':450}];fx_=[['mesh','[group]:','nonFlexMaterials']];pr_=[['func','mesh','idRef:','idX:','idY:','baseRotation','rotation','translation','min','max','offset','multiplier']]
     for k,x,fr,s in PESSOAS:
         if k not in quem:continue
         i='oc408_'+k;yb,zb=(.05,.555) if fr=='F' else(.84,.520);pts=[(i+'q',x,yb+.05,zb+.10,.46),(i+'t',x,yb+.17,zb+.42,.40),(i+'p',x,yb-.30,zb+.02,.14)];N.append({'group':i})
@@ -112,14 +112,16 @@ def carga(nome,titulo,quem,bagagem=False):
         for q in 'ed':Bm+=[[i+q,i+'q'],[i+q,i+'t'],[i+q,i+'p'],[i+q,A[4]],[i+q,A[2]]]
         Bm+=[[i+'e',i+'d'],{'beamSpring':70000,'beamDamp':450}]
         if k!='mot': # o motorista nao aparece (camera interna)
-            sn,cs=np.sin(np.radians(15)),np.cos(np.radians(15));o={'pos':{'x':x,'y':round(yb-.65*sn,3),'z':round(zb-.65*cs,3)},'rot':{'x':-15,'y':0,'z':0}};fx_+=[['character_torso',[i],[],o],['character_head',[i],[],{'pos':{'x':x,'y':round(yb+.543*sn+.028*cs,3),'z':round(zb+.543*cs-.028*sn,3)},'rot':{'x':0,'y':0,'z':0}}]]
+            sn,cs=np.sin(np.radians(15)),np.cos(np.radians(15));o={'pos':{'x':x,'y':round(yb-.65*sn,3),'z':round(zb-.65*cs,3)},'rot':{'x':-15,'y':0,'z':0}};fx_+=[['character_torso',[i],[],o]]
+            # cabeca como 'prop', igual ao ocupante do jogo: como flexbody ela descia 1,19 m (transform do no no DAE) e ficava embaixo do carro
+            pr_+=[['nop','character_head',i+'t',i+'e',i+'q',{'x':0,'y':0,'z':0},{'x':0,'y':0,'z':0},{'x':0,'y':0,'z':0},0,1,0,1,{'baseTranslationGlobal':{'x':x,'y':round(yb+.543*sn+.028*cs,3),'z':round(zb+.543*cs-.028*sn,3)},'baseRotationGlobal':{'x':0,'y':0,'z':0}}]]
     if bagagem:
         N+=[{'group':'oc408_mala'}]+[[f'oc408_m{a}{b}',.30*(a*2-1),1.35+.45*b,.62,{'nodeWeight':'$=$massa_bagagem/4'}] for a in(0,1) for b in(0,1)]
         Bm+=[[f'oc408_m{a}{b}',q] for a in(0,1) for b in(0,1) for q in('f5r','f5l','f6r','f6l','f7r','f7l','f8r','f8l','sr2ll','sr2rr') ]+[[f'oc408_m{a}{b}',f'oc408_m{c}{d}'] for a,b,c,d in((0,0,0,1),(0,0,1,0),(1,0,1,1),(0,1,1,1),(0,0,1,1),(0,1,1,0))]
     v=[['name','type','unit','category','default','min','max','title','description'],['$massa_ocupante','range','kg','Carga',75,40,130,'Peso de cada pessoa','Massa de cada ocupante',{'stepDis':1}]]
     if bagagem:v.append(['$massa_bagagem','range','kg','Carga',60,0,200,'Bagagem','Massa no porta-malas',{'stepDis':5}])
     p={'information':{'authors':'projeto Peugeot 408 THP','name':titulo,'value':0},'slotType':'p408_carga','variables':v,'nodes':N+[{'group':''}],'beams':Bm+[{'optional':False}]}
-    if len(fx_)>1:p['flexbodies']=fx_
+    if len(fx_)>1:p['flexbodies']=fx_;p['props']=pr_
     new[nome]=p
 carga('p408_carga_1','1 pessoa (motorista)',('mot',));carga('p408_carga_2','2 pessoas (frente)',('mot','pas'));carga('p408_carga_5','5 pessoas',('mot','pas','te','td','tc'));carga('p408_carga_5b','5 pessoas + bagagem',('mot','pas','te','td','tc'),True)
 body['slots2'].append(['p408_carga',['p408_carga'],[],'','Carga: pessoas no carro'])

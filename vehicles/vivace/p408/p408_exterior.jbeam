@@ -29602,20 +29602,55 @@
             "z": 0
           }
         }
+      ]
+    ],
+    "props": [
+      [
+        "func",
+        "mesh",
+        "idRef:",
+        "idX:",
+        "idY:",
+        "baseRotation",
+        "rotation",
+        "translation",
+        "min",
+        "max",
+        "offset",
+        "multiplier"
       ],
       [
+        "nop",
         "character_head",
-        [
-          "oc408_pas"
-        ],
-        [],
+        "oc408_past",
+        "oc408_pase",
+        "oc408_pasq",
         {
-          "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        1,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
             "x": -0.368,
             "y": 0.218,
             "z": 1.072
           },
-          "rot": {
+          "baseRotationGlobal": {
             "x": 0,
             "y": 0,
             "z": 0
@@ -30737,18 +30772,110 @@
         }
       ],
       [
-        "character_head",
+        "character_torso",
         [
-          "oc408_pas"
+          "oc408_te"
         ],
         [],
         {
           "pos": {
+            "x": 0.385,
+            "y": 0.672,
+            "z": -0.108
+          },
+          "rot": {
+            "x": -15,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      [
+        "character_torso",
+        [
+          "oc408_td"
+        ],
+        [],
+        {
+          "pos": {
+            "x": -0.385,
+            "y": 0.672,
+            "z": -0.108
+          },
+          "rot": {
+            "x": -15,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      [
+        "character_torso",
+        [
+          "oc408_tc"
+        ],
+        [],
+        {
+          "pos": {
+            "x": 0.0,
+            "y": 0.672,
+            "z": -0.108
+          },
+          "rot": {
+            "x": -15,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    ],
+    "props": [
+      [
+        "func",
+        "mesh",
+        "idRef:",
+        "idX:",
+        "idY:",
+        "baseRotation",
+        "rotation",
+        "translation",
+        "min",
+        "max",
+        "offset",
+        "multiplier"
+      ],
+      [
+        "nop",
+        "character_head",
+        "oc408_past",
+        "oc408_pase",
+        "oc408_pasq",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        1,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
             "x": -0.368,
             "y": 0.218,
             "z": 1.072
           },
-          "rot": {
+          "baseRotationGlobal": {
             "x": 0,
             "y": 0,
             "z": 0
@@ -30756,37 +30883,37 @@
         }
       ],
       [
-        "character_torso",
-        [
-          "oc408_te"
-        ],
-        [],
+        "nop",
+        "character_head",
+        "oc408_tet",
+        "oc408_tee",
+        "oc408_teq",
         {
-          "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        1,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
             "x": 0.385,
-            "y": 0.672,
-            "z": -0.108
-          },
-          "rot": {
-            "x": -15,
-            "y": 0,
-            "z": 0
-          }
-        }
-      ],
-      [
-        "character_head",
-        [
-          "oc408_te"
-        ],
-        [],
-        {
-          "pos": {
-            "x": 0.385,
             "y": 1.008,
             "z": 1.037
           },
-          "rot": {
+          "baseRotationGlobal": {
             "x": 0,
             "y": 0,
             "z": 0
@@ -30794,37 +30921,37 @@
         }
       ],
       [
-        "character_torso",
-        [
-          "oc408_td"
-        ],
-        [],
-        {
-          "pos": {
-            "x": -0.385,
-            "y": 0.672,
-            "z": -0.108
-          },
-          "rot": {
-            "x": -15,
-            "y": 0,
-            "z": 0
-          }
-        }
-      ],
-      [
+        "nop",
         "character_head",
-        [
-          "oc408_td"
-        ],
-        [],
+        "oc408_tdt",
+        "oc408_tde",
+        "oc408_tdq",
         {
-          "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        1,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
             "x": -0.385,
             "y": 1.008,
             "z": 1.037
           },
-          "rot": {
+          "baseRotationGlobal": {
             "x": 0,
             "y": 0,
             "z": 0
@@ -30832,37 +30959,37 @@
         }
       ],
       [
-        "character_torso",
-        [
-          "oc408_tc"
-        ],
-        [],
-        {
-          "pos": {
-            "x": 0.0,
-            "y": 0.672,
-            "z": -0.108
-          },
-          "rot": {
-            "x": -15,
-            "y": 0,
-            "z": 0
-          }
-        }
-      ],
-      [
+        "nop",
         "character_head",
-        [
-          "oc408_tc"
-        ],
-        [],
+        "oc408_tct",
+        "oc408_tce",
+        "oc408_tcq",
         {
-          "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        1,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
             "x": 0.0,
             "y": 1.008,
             "z": 1.037
           },
-          "rot": {
+          "baseRotationGlobal": {
             "x": 0,
             "y": 0,
             "z": 0
@@ -32221,18 +32348,110 @@
         }
       ],
       [
-        "character_head",
+        "character_torso",
         [
-          "oc408_pas"
+          "oc408_te"
         ],
         [],
         {
           "pos": {
+            "x": 0.385,
+            "y": 0.672,
+            "z": -0.108
+          },
+          "rot": {
+            "x": -15,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      [
+        "character_torso",
+        [
+          "oc408_td"
+        ],
+        [],
+        {
+          "pos": {
+            "x": -0.385,
+            "y": 0.672,
+            "z": -0.108
+          },
+          "rot": {
+            "x": -15,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      [
+        "character_torso",
+        [
+          "oc408_tc"
+        ],
+        [],
+        {
+          "pos": {
+            "x": 0.0,
+            "y": 0.672,
+            "z": -0.108
+          },
+          "rot": {
+            "x": -15,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    ],
+    "props": [
+      [
+        "func",
+        "mesh",
+        "idRef:",
+        "idX:",
+        "idY:",
+        "baseRotation",
+        "rotation",
+        "translation",
+        "min",
+        "max",
+        "offset",
+        "multiplier"
+      ],
+      [
+        "nop",
+        "character_head",
+        "oc408_past",
+        "oc408_pase",
+        "oc408_pasq",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        1,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
             "x": -0.368,
             "y": 0.218,
             "z": 1.072
           },
-          "rot": {
+          "baseRotationGlobal": {
             "x": 0,
             "y": 0,
             "z": 0
@@ -32240,37 +32459,37 @@
         }
       ],
       [
-        "character_torso",
-        [
-          "oc408_te"
-        ],
-        [],
+        "nop",
+        "character_head",
+        "oc408_tet",
+        "oc408_tee",
+        "oc408_teq",
         {
-          "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        1,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
             "x": 0.385,
-            "y": 0.672,
-            "z": -0.108
-          },
-          "rot": {
-            "x": -15,
-            "y": 0,
-            "z": 0
-          }
-        }
-      ],
-      [
-        "character_head",
-        [
-          "oc408_te"
-        ],
-        [],
-        {
-          "pos": {
-            "x": 0.385,
             "y": 1.008,
             "z": 1.037
           },
-          "rot": {
+          "baseRotationGlobal": {
             "x": 0,
             "y": 0,
             "z": 0
@@ -32278,37 +32497,37 @@
         }
       ],
       [
-        "character_torso",
-        [
-          "oc408_td"
-        ],
-        [],
-        {
-          "pos": {
-            "x": -0.385,
-            "y": 0.672,
-            "z": -0.108
-          },
-          "rot": {
-            "x": -15,
-            "y": 0,
-            "z": 0
-          }
-        }
-      ],
-      [
+        "nop",
         "character_head",
-        [
-          "oc408_td"
-        ],
-        [],
+        "oc408_tdt",
+        "oc408_tde",
+        "oc408_tdq",
         {
-          "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        1,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
             "x": -0.385,
             "y": 1.008,
             "z": 1.037
           },
-          "rot": {
+          "baseRotationGlobal": {
             "x": 0,
             "y": 0,
             "z": 0
@@ -32316,37 +32535,37 @@
         }
       ],
       [
-        "character_torso",
-        [
-          "oc408_tc"
-        ],
-        [],
-        {
-          "pos": {
-            "x": 0.0,
-            "y": 0.672,
-            "z": -0.108
-          },
-          "rot": {
-            "x": -15,
-            "y": 0,
-            "z": 0
-          }
-        }
-      ],
-      [
+        "nop",
         "character_head",
-        [
-          "oc408_tc"
-        ],
-        [],
+        "oc408_tct",
+        "oc408_tce",
+        "oc408_tcq",
         {
-          "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        1,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
             "x": 0.0,
             "y": 1.008,
             "z": 1.037
           },
-          "rot": {
+          "baseRotationGlobal": {
             "x": 0,
             "y": 0,
             "z": 0
