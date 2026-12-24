@@ -60,8 +60,7 @@ carro real. Os testes estão em [LEIA-ME_408.md](LEIA-ME_408.md).
 
 ## Limites conhecidos
 
-- A colisão e a deformação ainda são as do Vivace hatch: a ponta do porta-malas não tem colisão
-  própria, e a tampa abre pela articulação do hatch.
+- A colisão e a deformação da traseira ainda são as do Vivace hatch; só a tampa do porta-malas tem estrutura própria.
 - Não há versões simplificadas da malha para longe (LOD).
 - Batidas ainda não foram testadas.
 

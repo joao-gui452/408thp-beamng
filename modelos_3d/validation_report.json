@@ -2,10 +2,10 @@
   "status": "PASS",
   "objects": 70,
   "geometries": 70,
-  "triangles": 1022487,
+  "triangles": 1085400,
   "zero_area_triangles": 0,
   "degenerate_parts": {},
-  "materials": 101,
+  "materials": 103,
   "assemblies": {
     "p408_2016_griffe_AT6": {
       "active_local_parts": 80,
