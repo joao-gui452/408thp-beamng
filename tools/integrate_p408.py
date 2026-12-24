@@ -117,7 +117,7 @@ def carga(nome,titulo,quem,bagagem=False):
             pr_+=[['nop','character_head',i+'t',i+'e',i+'q',{'x':0,'y':0,'z':0},{'x':0,'y':0,'z':0},{'x':0,'y':0,'z':0},0,1,0,1,{'baseTranslationGlobal':{'x':x,'y':round(yb+.543*sn+.028*cs,3),'z':round(zb+.543*cs-.028*sn,3)},'baseRotationGlobal':{'x':0,'y':0,'z':0}}]]
     if bagagem:
         N+=[{'group':'oc408_mala'}]+[[f'oc408_m{a}{b}',.30*(a*2-1),1.35+.45*b,.62,{'nodeWeight':'$=$massa_bagagem/4'}] for a in(0,1) for b in(0,1)]
-        Bm+=[[f'oc408_m{a}{b}',q] for a in(0,1) for b in(0,1) for q in('f5r','f5l','f6r','f6l','f7r','f7l','f8r','f8l','sr2ll','sr2rr') ]+[[f'oc408_m{a}{b}',f'oc408_m{c}{d}'] for a,b,c,d in((0,0,0,1),(0,0,1,0),(1,0,1,1),(0,1,1,1),(0,0,1,1),(0,1,1,0))]
+        Bm+=[[f'oc408_m{a}{b}',q] for a in(0,1) for b in(0,1) for q in('r1','r1rr','r1ll','r2rr','r2ll','r4rr','r4ll','sr2ll','sr2rr')]+[[f'oc408_m{a}{b}',f'oc408_m{c}{d}'] for a,b,c,d in((0,0,0,1),(0,0,1,0),(1,0,1,1),(0,1,1,1),(0,0,1,1),(0,1,1,0))]
     v=[['name','type','unit','category','default','min','max','title','description'],['$massa_ocupante','range','kg','Carga',75,40,130,'Peso de cada pessoa','Massa de cada ocupante',{'stepDis':1}]]
     if bagagem:v.append(['$massa_bagagem','range','kg','Carga',60,0,200,'Bagagem','Massa no porta-malas',{'stepDis':5}])
     p={'information':{'authors':'projeto Peugeot 408 THP','name':titulo,'value':0},'slotType':'p408_carga','variables':v,'nodes':N+[{'group':''}],'beams':Bm+[{'optional':False}]}

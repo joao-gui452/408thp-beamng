@@ -199,6 +199,15 @@ nenhuma encosta, nem com o carro vazio.
 
 ---
 
+## Passageiros e bagagem no lugar (24/12/2026)
+
+- As três cabeças do banco de trás apareciam embaixo do carro, e a do passageiro da frente sumia. A malha da
+  cabeça tem um deslocamento próprio de 1,19 m; agora ela é um `prop`, como no ocupante original do jogo.
+- Com 2, 5 e 5 pessoas + bagagem, as cabeças continuam no lugar depois de freada, queda, capotagem e reset.
+- A bagagem estava amarrada a nós da frente do carro; agora prende no assoalho do porta-malas.
+
+---
+
 ## Próximos passos (sugestão de roteiro)
 
 1. **Testar e ajustar números**: dirija, compare o 0–100 com a ficha técnica (o real fica
