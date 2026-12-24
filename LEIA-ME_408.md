@@ -208,6 +208,19 @@ nenhuma encosta, nem com o carro vazio.
 
 ---
 
+## Abrir portas, capô e porta-malas (24/12/2026)
+
+- **Mouse:** clique na maçaneta, por fora ou por dentro. Capô: borda da frente ou embaixo do painel, à esquerda
+  do volante. Porta-malas: emblema do leão na tampa. Outro clique fecha.
+- **Teclado:** Alt+1 a Alt+4 (portas: dianteira esquerda, dianteira direita, traseira esquerda, traseira direita),
+  Alt+5 (capô), Alt+6 (porta-malas), Alt+7 (abrir ou fechar tudo). Exige fechar e abrir o jogo após instalar.
+- **Menu radial:** Ações do veículo > Características do veículo > Portas, capô e porta-malas.
+- Antes, os pontos de clique estavam nas posições do Vivace, escondidos dentro da malha do 408.
+- Arquivos: `vehicles/vivace/lua/controller/p408Aberturas.lua`, `vehicles/vivace/p408/p408.interaction.json`,
+  `vehicles/vivace/inputmaps/keyboard_p408.json` e o bloco "portas, capo e porta-malas" do `tools/integrate_p408.py`.
+
+---
+
 ## Próximos passos (sugestão de roteiro)
 
 1. **Testar e ajustar números**: dirija, compare o 0–100 com a ficha técnica (o real fica
