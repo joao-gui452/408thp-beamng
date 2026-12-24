@@ -95,6 +95,21 @@ for s_ in('FL','FR'):INT('vivace_seat_'+s_,'p408_seat_'+s_,[['p408_seat_'+s_,['v
 INT('vivace_seats_R','p408_seats_R',[['p408_seats_R',['vivace_floor','vivace_seats_R']]],'Banco traseiro de couro')
 for s_ in('FL','FR','RL','RR'):INT('vivace_doorpanel_'+s_,'p408_doorpanel_'+s_,[row('p408_doorpanel_'+s_,'vivace_door_'+s_)],'Forro da porta '+s_)
 INT('vivace_shelf','p408_shelf',[row('p408_shelf','vivace_shelf')],'Tampao traseiro')
+# --- portas, capo e porta-malas: gatilhos sobre a malha do 408, acoes proprias, teclas e controlador
+# (peca, gatilho, centro na malha, tamanho, acao). Os nos sao os do Vivace; so a caixa muda de lugar.
+ABRE=[('p408_door_'+c,'door_'+c,(s*(.905 if f else .880),-.057 if f else 1.003,.880 if f else .956),(.25,.05,.09),a) for c,s,f,a in(('FL',1,1,'p408_porta_DE'),('FR',-1,1,'p408_porta_DD'),('RL',1,0,'p408_porta_TE'),('RR',-1,0,'p408_porta_TD'))]
+ABRE+=[(('p408_doorpanel_' if f else 'p408_door_')+c,'door_'+c+'_int',(s*.785,-.560 if f else .334,.877 if f else .881),(.13,.05,.07),a) for c,s,f,a in(('FL',1,1,'p408_porta_DE'),('FR',-1,1,'p408_porta_DD'),('RL',1,0,'p408_porta_TE'),('RR',-1,0,'p408_porta_TD'))]
+ABRE+=[('p408_hood','hood',(0,-2.03,.865),(.30,.10,.09),'p408_capo'),('p408_hood','hood_int',(.655,-.625,.610),(.09,.09,.09),'p408_capo'),('p408_trunklid','tailgate',(0,2.275,.895),(.20,.10,.18),'p408_porta_malas')]
+# O jogo toma baseTranslationGlobal como um canto da caixa, girado com os nos: distancia medida no jogo do canto ao centro.
+MEIA={'door_FL':(-0.015,-0.124,-0.051),'door_FL_int':(0.019,0.074,-0.017),'door_FR':(-0.034,-0.125,-0.039),'door_FR_int':(0.026,0.074,0.003),'door_RL':(0.048,0.125,-0.02),'door_RL_int':(0.016,0.073,-0.023),'door_RR':(-0.006,0.127,-0.046),'door_RR_int':(0.028,0.073,0.0),'hood':(-0.15,0.028,0.061),'hood_int':(-0.048,-0.005,0.062),'tailgate':(-0.098,-0.053,0.091)}
+for peca,gat,centro,tam,acao in ABRE:
+    p=new[peca];r=next(r for r in p['triggers2'] if isinstance(r,list) and r[0]==gat)
+    r[5]=dict(zip('xyz',tam));r[9]={'x':0,'y':0,'z':0};r[10:]=[{'color':[1,.5,0,1],'baseTranslationGlobal':{k:round(c-d,3) for k,c,d in zip('xyz',centro,MEIA[gat])}}]
+    for k in p['triggerEventLinks2']:
+        if k[0]==gat:k[2]=acao
+    if 'actionsEnabled' in p:p['actionsEnabled']=[['id'],[acao]]
+body['actionsEnabled']=[['id'],['p408_tudo']]
+body['controller'].append(['p408Aberturas',{}])
 # --- carga: ocupantes com peso regulavel (presos as estruturas dos bancos)
 PESSOAS=[('mot',.368,'F',1),('pas',-.368,'F',-1),('te',.385,'R',1),('td',-.385,'R',-1),('tc',0.,'R',0)]
 def carga(nome,titulo,quem,bagagem=False):
